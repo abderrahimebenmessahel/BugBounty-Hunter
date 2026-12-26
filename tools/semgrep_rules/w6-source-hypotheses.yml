@@ -1,0 +1,166 @@
+# Local Semgrep rules for the W6 source-assisted research workstream.
+#
+# These rules are HYPOTHESIS GENERATORS.  A match means "a request value may
+# reach this sink", never "this is a vulnerability".  The integration translates
+# every match into a runtime evidence requirement (see
+# tools/verify_source_analysis.py); the requirement names the capability and the
+# observations an authorized campaign would have to produce.
+#
+# The ruleset is deliberately small and local: it runs with --metrics off,
+# version checks disabled and no registry configuration, so source never leaves
+# the machine.
+rules:
+  - id: w6-reflected-xss
+    languages: [python]
+    mode: taint
+    message: >-
+      A request value may reach an HTML rendering sink. A runtime reflection
+      observation must establish the context and encoding; this match alone is
+      not an XSS finding.
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+      category: security
+      confidence: LOW
+      w6-family: xss_reflection
+    pattern-sources:
+      - pattern-either:
+          - pattern: flask.request.args.get(...)
+          - pattern: flask.request.values.get(...)
+          - pattern: flask.request.form.get(...)
+          - pattern: request.args.get(...)
+          - pattern: request.values.get(...)
+          - pattern: request.form.get(...)
+          - pattern: request.args[...]
+          - pattern: request.form[...]
+    pattern-sinks:
+      - pattern-either:
+          - pattern: flask.render_template_string(...)
+          - pattern: render_template_string(...)
+          - pattern: flask.Markup(...)
+          - pattern: Markup(...)
+          - pattern: flask.Response(...)
+          - pattern: Response(...)
+
+  - id: w6-sql-string-concatenation
+    languages: [python]
+    mode: taint
+    message: >-
+      A request value may reach a database execution sink. A runtime response
+      carrying a database error signature (or a baseline delta) is required
+      before this means anything; this match is not a SQL injection finding.
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+      category: security
+      confidence: LOW
+      w6-family: sql_injection
+    pattern-sources:
+      - pattern-either:
+          - pattern: flask.request.args.get(...)
+          - pattern: request.args.get(...)
+          - pattern: request.args[...]
+          - pattern: request.form.get(...)
+          - pattern: request.json.get(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: $CURSOR.execute($QUERY, ...)
+          - pattern: $CURSOR.executemany($QUERY, ...)
+          - pattern: $SESSION.execute($QUERY, ...)
+          - pattern: $CONN.execute($QUERY, ...)
+
+  - id: w6-path-from-request
+    languages: [python]
+    mode: taint
+    message: >-
+      A request value may reach a filesystem sink. A runtime traversal
+      observation requires an authorized traversal payload; no production
+      capability currently attests one, so this requirement is blocked.
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+      category: security
+      confidence: LOW
+      w6-family: path_traversal
+    pattern-sources:
+      - pattern-either:
+          - pattern: request.args.get(...)
+          - pattern: request.args[...]
+          - pattern: request.form.get(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: open($PATH, ...)
+          - pattern: flask.send_file($PATH, ...)
+          - pattern: send_file($PATH, ...)
+
+  - id: w6-open-redirect-target
+    languages: [python]
+    mode: taint
+    message: >-
+      A request value may reach a redirect sink. A runtime comparison of the
+      baseline and caller-influenced destinations is required; an internal
+      destination change is not an open redirect.
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')"
+      category: security
+      confidence: LOW
+      w6-family: open_redirect
+    pattern-sources:
+      - pattern-either:
+          - pattern: request.args.get(...)
+          - pattern: request.args[...]
+          - pattern: request.form.get(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: flask.redirect($TARGET, ...)
+          - pattern: redirect($TARGET, ...)
+
+  - id: w6-object-lookup-from-request
+    languages: [python]
+    mode: taint
+    message: >-
+      A request value may be used as an object identifier without a visible
+      principal/ownership check. A principal differential with two distinct
+      principals and a declared access basis is required; this match is not an
+      IDOR finding.
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-639: Authorization Bypass Through User-Controlled Key"
+      category: security
+      confidence: LOW
+      w6-family: access_control
+    pattern-sources:
+      - pattern-either:
+          - pattern: request.args.get(...)
+          - pattern: request.args[...]
+          - pattern: request.view_args[...]
+    pattern-sinks:
+      - pattern-either:
+          - pattern: $MODEL.query.get($ID)
+          - pattern: $MODEL.query.get_or_404($ID)
+          - pattern: $DB.session.get($MODEL, $ID)
+
+  - id: w6-hardcoded-secret
+    languages: [python]
+    patterns:
+      - pattern: $KEY = "..."
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i)^(password|passwd|secret|api_key|apikey|access_key|private_key|signing_key)$
+    message: >-
+      A credential-shaped literal is assigned in source. This is a code-review
+      observation with no runtime differential and must not be converted into a
+      campaign.
+    severity: WARNING
+    metadata:
+      cwe:
+        - "CWE-798: Use of Hard-coded Credentials"
+      category: security
+      confidence: LOW
+      w6-family: hardcoded_secret

@@ -1,0 +1,42 @@
+--- a/agent/http_mutation_evidence_adapter.py
++++ b/agent/http_mutation_evidence_adapter.py
+@@ -276,14 +276,34 @@
+         # Scope is re-checked at the adapter, as for GET: the runner's own
+         # check is not sufficient because this adapter may be invoked
+         # directly by an operator runner.
++        parsed = urlparse(str(url))
++        host = parsed.hostname or ""
++        if not host:
++            return self._blocked(
++                request, "URL must contain a valid hostname")
++        # A hostname-only scope match is not enough for a mutation: it loses
++        # the path the programme authorized and it never classifies the
++        # destination.  Check both before the transport is reached.
++        from agent.execution_safety import (
++            DestinationPolicy, classify_destination)
++        destination = classify_destination(
++            str(url), **getattr(self, "destination_policy",
++                                DestinationPolicy()).as_kwargs())
++        if not destination.allowed:
++            return self._blocked(
++                request, "destination refused (%s): %s"
++                % (destination.destination_class.value, destination.reason))
+         if self.scope_validator is not None and AuthorizationResult is not None:
+-            host = urlparse(str(url)).hostname or ""
+-            if host and self.scope_validator.validate(
+-                    request.program_id, host) is not AuthorizationResult.AUTHORIZED:
++            if self.scope_validator.validate_url(
++                    request.program_id, str(url)) is not AuthorizationResult.AUTHORIZED:
+                 return self._blocked(
+-                    request, "ScopeValidator does not authorize %s" % host)
++                    request,
++                    "ScopeValidator does not authorize %s" % str(url))
+         if self.rate_limiter is not None:
+-            self.rate_limiter.wait(str(url))
++            allowed, rationale = self.rate_limiter.try_acquire(host)
++            if not allowed:
++                return self._blocked(
++                    request, "Rate limit exceeded: %s" % rationale)
+         headers = dict(HttpGetEvidenceAdapter.DEFAULT_REQUEST_HEADERS)
+         headers["Content-Type"] = "application/json"
+         import requests

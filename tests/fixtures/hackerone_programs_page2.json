@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "11111",
+      "type": "program",
+      "attributes": {
+        "handle": "third-program",
+        "name": "Third Program",
+        "description": "Third test program",
+        "url": "https://hackerone.com/third-program",
+        "state": "active",
+        "created_at": "2024-03-01T00:00:00Z",
+        "updated_at": "2024-03-15T00:00:00Z",
+        "offers_bounties": true,
+        "currency": "USD",
+        "minimum_bounty": 200,
+        "maximum_bounty": 3000,
+        "structured_scopes_url": "/v1/hackers/programs/third-program/structured_scopes",
+        "scope_exclusions_url": "/v1/hackers/programs/third-program/scope_exclusions"
+      }
+    }
+  ],
+  "links": {
+    "next": null,
+    "prev": "/v1/hackers/programs?page[number]=1&page[size]=100"
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "last_reviewed": "2026-11-07T23:50:34.454987+00:00",
+  "name": "nextcloud",
+  "notes": "Synthetic test fixture reconstructed from the public HackerOne program scope declarations. Not live campaign evidence.",
+  "platform": "hackerone",
+  "program_id": "13291",
+  "restrictions": [],
+  "reward": {
+    "currency": "USD",
+    "has_bounty": false,
+    "max_reward": null,
+    "min_reward": null
+  },
+  "scope": {
+    "allowed_types": [
+      "other",
+      "url"
+    ],
+    "in_scope": [
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "help.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "usercontent.apps.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "projects.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "lookup.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "knowledge.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "surveyserver.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "static.apps.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "apps.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "updates.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "docs.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "crm.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "support.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "scan.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "lists.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "portal.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "push-notifications.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "customerupdates.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "auth.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "logs.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "stats.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "download.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "pushfeed.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "newsletter.nextcloud.com"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/server"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/activity"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_accesscontrol"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/3rdparty"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_pdfviewer"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_texteditor"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/firstrunwizard"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/notifications"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/password_policy"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/user_saml"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_automatedtagging"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_retention"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/serverinfo"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/nextcloud_announcements"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/logreader"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/survey_client"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/updater"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/spreed"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/photos"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/mail"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_rightclick"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/privacy"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/recommendations"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/viewer"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/text"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/circles"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/data_request"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_antivirus"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/fulltextsearch"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/flow_notifications"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/fulltextsearch_elasticsearch"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_fulltextsearch"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/groupfolders"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/guests"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/sharepoint"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/socialsharing"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/suspicious_login"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/terms_of_service"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/twofactor_totp"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/user_oidc"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/workflow_script"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/calendar"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/contacts"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/richdocuments"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/end_to_end_encryption"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/deck"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/bruteforcesettings"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/related_resources"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/approval"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_lock"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/user_migration"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/twofactor_webauthn"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/preferred_providers"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/external"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/notify_push"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/calendar_resource_management"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/globalsiteselector"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/notes"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://github.com/roundcube/roundcubemail"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://github.com/nextcloud/files_confidential"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://github.com/nextcloud/tables"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://github.com/nextcloud/collectives"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_fulltextsearch_tesseract"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "com.nextcloud.client"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "com.nextcloud.talk2"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "it.niedermann.owncloud.notes"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "Desktop Client"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "com.peterandlinda.iOCNotes"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "it.twsweb.Nextcloud"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "com.nextcloud.Talk"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "drone.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "conf.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "cloud.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "demo.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "sentry.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "try.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://nextcloud.atlassian.net/jira/dashboard"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "daita/files_fulltextsearch_tesseract"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://github.com/nextcloud"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "Legacy-asset"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "Legacy_asset_scope"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/onlyoffice"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://github.com/nextcloud/files_fulltextsearch_tesseract"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://github.com/nextcloud/files_fulltextsearch_tesseract"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://nextcloud.atlassian.net/"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/twofactor_u2f"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/files_videplayer"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "nextcloud/gallery"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "http://nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "discourse.nextcloud.com"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "http://*.nextcloud.com"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "",
+        "value": "https://download.nextcloud.com/server/releases/latest-12.tar.bz2"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "http://*.nextcloud.com"
+      }
+    ],
+    "last_validated": "2026-11-07T23:50:34.454347+00:00",
+    "notes": "Synthetic fixture: public in-scope asset declarations only.",
+    "out_of_scope": [
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "Our Drone server contains no sensitive data and we would ask you to not test against our development environments. If you discover a security issue in Drone please report this to [https://github.com/drone/drone](https://github.com/drone/drone \"https://github.com/drone/drone\") instead.\n\n",
+        "value": "drone.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "This is a legacy system now redirecting to our [eventyay page](https://eventyay.com/e/de88e486/). Please report issues within eventyay directly to [the responsible contacts](https://eventyay.com/imprint/).\n\n",
+        "value": "conf.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "[https://cloud.nextcloud.com](https://cloud.nextcloud.com \"https://cloud.nextcloud.com\") is our internal production Nextcloud instance. Please limit testing to your own testing instances.\n\n",
+        "value": "cloud.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "[https://demo.nextcloud.com](https://demo.nextcloud.com \"https://demo.nextcloud.com\") is running on dedicated machines. While you can try to find security vulnerabilities in the demo instances there please verify that they are also exploitable in the current Nextcloud source code. Select then the proper component while reporting.\n\n",
+        "value": "demo.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "We would ask you to not test against our development environments. If you discover a security issue in Sentry please report this to https://sentry.io/security/ instead.",
+        "value": "sentry.nextcloud.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "https://try.nextcloud.com is running on dedicated machines. While you can try to find security vulnerabilities in the demo instances there please verify that they are also exploitable in the current Nextcloud source code. Select then the proper component while reporting.",
+        "value": "try.nextcloud.com"
+      },
+      {
+        "asset_type": "other",
+        "authoritative_value": "",
+        "description": "Code from [https://github.com/daita/files_fulltextsearch_tesseract](https://github.com/daita/files_fulltextsearch_tesseract) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+        "value": "daita/files_fulltextsearch_tesseract"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "\u26d4 Please note that the JIRA instance running at https://nextcloud.atlassian.net/jira/dashboard is not ours.\nIt is not operated on our infrastructure, we do not own/host the domain nor are we in any way related to the JIRA instance.\n\ud83d\udd12 Any reports regarding this will be closed as N/A!",
+        "value": "https://nextcloud.atlassian.net/jira/dashboard"
+      }
+    ],
+    "program_id": "13291",
+    "restrictions": [],
+    "semantics_version": 2,
+    "source": "HackerOne",
+    "testing_limitations": []
+  },
+  "status": "active",
+  "url": "https://hackerone.com/nextcloud"
+}

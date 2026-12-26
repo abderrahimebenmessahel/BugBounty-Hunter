@@ -1,0 +1,99 @@
+{
+  "data_dir": "data",
+  "default_provider": "nvidia-build",
+  "extra": {
+    "model_advisory": {
+      "enabled": false,
+      "note": "Off by default. The campaign runtime is deterministic and complete without a model; when an operator enables this, a model reading is recorded as an ADVISORY event with provenance and can change no state, scope, approval, evidence admission or authorization.",
+      "roles": [
+        "solver"
+      ]
+    },
+    "model_routing": {
+      "exploit": {
+        "provider": "nvidia-exploit"
+      },
+      "recon": {
+        "provider": "nvidia-recon"
+      },
+      "solver": {
+        "provider": "nvidia-solver"
+      }
+    },
+    "research": {
+      "_campaign_request_limit_authorized_by": "operator",
+      "_campaign_request_limit_authorized_on": "2026-11-05",
+      "_campaign_request_limit_note": "Operator-authorized 2026-11-05 (\"a budget beyond 40\"). The per-asset, per-action, per-window and window limits remain deliberately unset, so the planner's conservative defaults continue to bind. Only the CAMPAIGN total is raised, and it stays the operator's to change.",
+      "campaign_request_limit": 80,
+      "inference_budget": 0,
+      "local_enabled": true,
+      "max_task_depth": 4,
+      "max_tasks": 12,
+      "max_wall_clock_seconds": 900,
+      "model": "qwen2.5:3b-instruct",
+      "model_assist_enabled": true,
+      "note": "the research runtime runs fully in no-model mode by default; a detected local Ollama model is reported in the console and used only when model_assist_enabled is set by the operator",
+      "ollama_url": "http://127.0.0.1:11434"
+    }
+  },
+  "log_dir": "logs",
+  "log_level": "INFO",
+  "project_name": "BugBounty-Hunter",
+  "providers": [
+    {
+      "api_key_env": "TEST_KEY",
+      "enabled": true,
+      "model": "test-model",
+      "name": "test",
+      "priority": 0,
+      "timeout_seconds": 30
+    },
+    {
+      "api_key_env": "NVIDIA_BUILD_API_KEY",
+      "base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "enabled": true,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "name": "nvidia-build",
+      "priority": 10,
+      "timeout_seconds": 120
+    },
+    {
+      "api_key_env": "OPENROUTER_API_KEY",
+      "base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "enabled": true,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "openrouter-nemotron",
+      "priority": 20,
+      "timeout_seconds": 120
+    },
+    {
+      "api_key_env": "NVIDIA_NIM_RECON_API_KEY",
+      "base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "enabled": true,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "name": "nvidia-recon",
+      "priority": 10,
+      "timeout_seconds": 120
+    },
+    {
+      "api_key_env": "NVIDIA_NIM_EXPLOIT_API_KEY",
+      "base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "enabled": true,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "name": "nvidia-exploit",
+      "priority": 11,
+      "timeout_seconds": 120
+    },
+    {
+      "api_key_env": "NVIDIA_NIM_SOLVER_API_KEY",
+      "base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "enabled": true,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "name": "nvidia-solver",
+      "priority": 12,
+      "timeout_seconds": 120
+    }
+  ],
+  "report_dir": "reports",
+  "version": "5.13.0"
+}

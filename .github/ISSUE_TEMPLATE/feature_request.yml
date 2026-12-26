@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement or new capability for BugBounty-Hunter.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [ETHICS.md](https://github.com/abderrahimebenmessahel/BugBounty-Hunter/blob/main/ETHICS.md) and [CONTRIBUTING.md](https://github.com/abderrahimebenmessahel/BugBounty-Hunter/blob/main/CONTRIBUTING.md) first. Requests that weaken or bypass the safety gates are out of scope and will be declined.
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: This request does not weaken, bypass, or remove any authorization, scope, approval, envelope, budget, or evidence gate, and does not add an unauthorized-testing capability.
+          required: true
+        - label: I have not included real target data, credentials, or personal data in this request.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is missing or inconvenient today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior you would like, including the safety impact.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you considered, or existing code that already covers part of this.
+    validations:
+      required: false

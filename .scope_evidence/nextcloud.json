@@ -1,0 +1,927 @@
+{
+  "_fixture": "SYNTHETIC FIXTURE \u2014 public Nextcloud scope response, not campaign evidence",
+  "endpoint": "https://hackerone.com/graphql",
+  "handle": "nextcloud",
+  "offers_bounties": true,
+  "query": "{ team(handle:\"nextcloud\") { name handle offers_bounties structured_scopes(first:100) { edges { node { asset_type asset_identifier eligible_for_bounty instruction max_severity } } pageInfo { hasNextPage endCursor } } } }",
+  "response": {
+    "data": {
+      "team": {
+        "handle": "nextcloud",
+        "name": "Nextcloud",
+        "offers_bounties": true,
+        "structured_scopes": {
+          "edges": [
+            {
+              "node": {
+                "asset_identifier": "help.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "This asset is running Discourse, and as such reports of newly discovered vulnerabilities should be submitted to their program instead: [https://hackerone.com/discourse](https://hackerone.com/discourse \"https://hackerone.com/discourse\") \u2013 Please use this scope only for reporting missing security updates on our Discourse installation.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "usercontent.apps.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Note that usercontent.apps.nextcloud.com serves potentially untrusted user content and is always setting a Content-Type of attachment. The source code for the software can be found at [https://github.com/nextcloud/usercontent.apps.nextcloud.com](https://github.com/nextcloud/usercontent.apps.nextcloud.com \"https://github.com/nextcloud/usercontent.apps.nextcloud.com\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "projects.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "lookup.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "The Nextcloud lookup server source code can be found at [https://github.com/nextcloud/lookup-server/](https://github.com/nextcloud/lookup-server/ \"https://github.com/nextcloud/lookup-server/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "knowledge.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "surveyserver.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "The survey server data processes and stores anonymous statistics about deployed Nextcloud instances. Source code of the server can be found at [https://github.com/nextcloud/survey\\_server](https://github.com/nextcloud/survey_server \"https://github.com/nextcloud/survey\\_server\") and source code of the client at [https://github.com/nextcloud/survey\\_client](https://github.com/nextcloud/survey_client \"https://github.com/nextcloud/survey\\_client\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "static.apps.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Part of the Nextcloud app store which source code is available from [https://github.com/nextcloud/appstore](https://github.com/nextcloud/appstore \"https://github.com/nextcloud/appstore\"). Note that all apps are cryptographically signed by developers and reports thus usually don't qualify for monetary rewards as they don't affect Nextcloud instances.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "apps.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Part of the Nextcloud app store which source code is available from [https://github.com/nextcloud/appstore](https://github.com/nextcloud/appstore \"https://github.com/nextcloud/appstore\"). Note that all apps are cryptographically signed by developers and reports thus usually don't qualify for monetary rewards as they don't affect Nextcloud instances.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "updates.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "This domain serves updates to Nextcloud server and the Nextcloud desktop client.\n\n- Client updater server:[https://github.com/nextcloud/client\\_updater\\_server](https://github.com/nextcloud/client_updater_server \"https://github.com/nextcloud/client\\_updater\\_server\")\n- Server updater server: [https://github.com/nextcloud/updater\\_server](https://github.com/nextcloud/updater_server \"https://github.com/nextcloud/updater\\_server\")\n\nWhile updates are cryptographically signed this is still a core part of Nextcloud. We thus pay out monetary rewards for issues affecting the integrity of the system. (e.g. allowing an attacker to announce malicious updates)\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "docs.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Static web server serving the generated documentation from [https://github.com/nextcloud/documentation](https://github.com/nextcloud/documentation \"https://github.com/nextcloud/documentation\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "crm.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "support.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "This asset is running Zammad, and as such reports of newly discovered vulnerabilities should be submitted to them: [https://zammad.com/contact](https://zammad.com/contact \"https://zammad.com/contact\") \u2013 Please use this scope only for reporting missing security updates on our Zammad installation.\n\nPlease be extremely careful when testing this server as it is used by our customers as well.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "scan.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Runs the web interface for the software used by the Nextcloud security scanner.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "lists.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "portal.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Portal with support answers by the Nextcloud support team.\n\nPlease be extremely careful when testing this server as it is used by our customers as well.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "push-notifications.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Backend behind the push notification proxy for our mobile apps. Our push notifications are End-To-End encrypted and thus an attacker would not be able to gain access to the content of push notifications.\n\nThe push notification proxy client can be found at [https://github.com/nextcloud/notifications](https://github.com/nextcloud/notifications \"https://github.com/nextcloud/notifications\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "customerupdates.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "This domain serves updates to Nextcloud server and the Nextcloud desktop client.\n\n- Client updater server:[https://github.com/nextcloud/client\\_updater\\_server](https://github.com/nextcloud/client_updater_server \"https://github.com/nextcloud/client\\_updater\\_server\")\n- Server updater server: [https://github.com/nextcloud/updater\\_server](https://github.com/nextcloud/updater_server \"https://github.com/nextcloud/updater\\_server\")\n\nWhile updates are cryptographically signed this is still a core part of Nextcloud. We thus pay out monetary rewards for issues affecting the integrity of the system. (e.g. allowing an attacker to announce malicious updates)\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "auth.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "logs.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "stats.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "The nextcloud.com website is running Wordpress and the source code of our theme and adjustments can be found at [https://github.com/nextcloud/nextcloud.com](https://github.com/nextcloud/nextcloud.com \"https://github.com/nextcloud/nextcloud.com\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "download.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "While updates and downloads are cryptographically signed this is still a core part of Nextcloud. We thus pay out monetary rewards for issues affecting the integrity of the system. (e.g. allowing an attacker replacing arbitrary files on the system)\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "pushfeed.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "pushfeed.nextcloud.com is used to push cryptographically signed announcements to administrators of all Nextcloud instances. The source code for the generation of said announcement feeds can be found at [https://github.com/nextcloud/announcer](https://github.com/nextcloud/announcer \"https://github.com/nextcloud/announcer\") and the client at [https://github.com/nextcloud/nextcloud\\_announcements](https://github.com/nextcloud/nextcloud_announcements \"https://github.com/nextcloud/nextcloud\\_announcements\")\n\n",
+                "max_severity": "low"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "newsletter.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "",
+                "max_severity": "low"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/server",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/server](https://github.com/nextcloud/server \"https://github.com/nextcloud/server\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/activity",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/activity](https://github.com/nextcloud/activity \"https://github.com/nextcloud/activity\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_accesscontrol",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files\\_accesscontrol](https://github.com/nextcloud/files_accesscontrol \"https://github.com/nextcloud/files\\_accesscontrol\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/3rdparty",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/3rdparty](https://github.com/nextcloud/3rdparty \"https://github.com/nextcloud/3rdparty\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\nAlso note while we are happy to receive reports about all libraries we use, we only pay monetary rewards for \"in-house\" developed libraries in the nextcloud/ subdirectory.\n\nIf you find issues in other libraries it might make more sense to report it with the respective project instead. If you can not find any, we are also happy to receive the report and deal with upstream communication.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_pdfviewer",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files\\_pdfviewer](https://github.com/nextcloud/files_pdfviewer \"https://github.com/nextcloud/files\\_pdfviewer\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_texteditor",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files\\_texteditor](https://github.com/nextcloud/files_texteditor \"https://github.com/nextcloud/files\\_texteditor\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/firstrunwizard",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/firstrunwizard](https://github.com/nextcloud/firstrunwizard \"https://github.com/nextcloud/firstrunwizard\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/notifications",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/notifications](https://github.com/nextcloud/notifications \"https://github.com/nextcloud/notifications\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/password_policy",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/password\\_policy](https://github.com/nextcloud/password_policy \"https://github.com/nextcloud/password\\_policy\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/user_saml",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/user\\_saml](https://github.com/nextcloud/user_saml \"https://github.com/nextcloud/user\\_saml\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_automatedtagging",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files\\_automatedtagging](https://github.com/nextcloud/files_automatedtagging \"https://github.com/nextcloud/files\\_automatedtagging\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_retention",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files\\_retention](https://github.com/nextcloud/files_retention \"https://github.com/nextcloud/files\\_retention\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/serverinfo",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/serverinfo](https://github.com/nextcloud/serverinfo \"https://github.com/nextcloud/serverinfo\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/nextcloud_announcements",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/nextcloud\\_announcements](https://github.com/nextcloud/nextcloud_announcements \"https://github.com/nextcloud/nextcloud\\_announcements\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/logreader",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/logreader](https://github.com/nextcloud/logreader \"https://github.com/nextcloud/logreader\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/survey_client",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/survey\\_client](https://github.com/nextcloud/survey_client \"https://github.com/nextcloud/survey\\_client\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/updater",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/updater](https://github.com/nextcloud/updater \"https://github.com/nextcloud/updater\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/spreed",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/spreed](https://github.com/nextcloud/spreed) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/photos",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/photos](https://github.com/nextcloud/photos \"https://github.com/nextcloud/photos\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/mail",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/mail](https://github.com/nextcloud/mail \"https://github.com/nextcloud/mail\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_rightclick",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files_rightclick](https://github.com/nextcloud/files_rightclick \"https://github.com/nextcloud/files_rightclick\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/privacy",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/privacy](https://github.com/nextcloud/privacy \"https://github.com/nextcloud/privacy\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/recommendations",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/recommendations](https://github.com/nextcloud/recommendations \"https://github.com/nextcloud/recommendations\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/viewer",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/viewer](https://github.com/nextcloud/viewer \"https://github.com/nextcloud/viewer\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/text",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/text](https://github.com/nextcloud/text \"https://github.com/nextcloud/text\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/circles",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/circles](https://github.com/nextcloud/circles \"https://github.com/nextcloud/circles\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/data_request",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/data_request](https://github.com/nextcloud/data_request) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_antivirus",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files_antivirus](https://github.com/nextcloud/files_antivirus) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/fulltextsearch",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/fulltextsearch](https://github.com/nextcloud/fulltextsearch) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/flow_notifications",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/flow_notifications](https://github.com/nextcloud/flow_notifications) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/fulltextsearch_elasticsearch",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/fulltextsearch_elasticsearch](https://github.com/nextcloud/fulltextsearch_elasticsearch) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_fulltextsearch",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files_fulltextsearch](https://github.com/nextcloud/files_fulltextsearch) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/groupfolders",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/groupfolders](https://github.com/nextcloud/groupfolders) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/guests",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/guests](https://github.com/nextcloud/guests) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/sharepoint",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/sharepoint](https://github.com/nextcloud/sharepoint) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/socialsharing",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/socialsharing](https://github.com/nextcloud/socialsharing) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/suspicious_login",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/suspicious_login](https://github.com/nextcloud/suspicious_login) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/terms_of_service",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/terms_of_service](https://github.com/nextcloud/terms_of_service) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/twofactor_totp",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/twofactor_totp](https://github.com/nextcloud/twofactor_totp) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/user_oidc",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/user_oidc](https://github.com/nextcloud/user_oidc) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/workflow_script",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/workflow_script](https://github.com/nextcloud/workflow_script) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/calendar",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/calendar](https://github.com/nextcloud/calendar) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/contacts",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/contacts](https://github.com/nextcloud/contacts) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/richdocuments",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/richdocuments](https://github.com/nextcloud/richdocuments) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n**Note:** We only issue monetary awards for issue in our own code base. For any bugs within Collabora Online, please contact [Collabora](https://www.collaboraoffice.com/about-us/).",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/end_to_end_encryption",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/end_to_end_encryption](https://github.com/nextcloud/end_to_end_encryption \"https://github.com/nextcloud/end_to_end_encryption\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/deck",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/deck](https://github.com/nextcloud/deck \"https://github.com/nextcloud/deck\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/bruteforcesettings",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/bruteforcesettings](https://github.com/nextcloud/bruteforcesettings) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/related_resources",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/related_resources](https://github.com/nextcloud/related_resources) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/approval",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/approval](https://github.com/nextcloud/approval) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_lock",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files_lock](https://github.com/nextcloud/files_lock) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/user_migration",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/user_migration](https://github.com/nextcloud/user_migration) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/twofactor_webauthn",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/twofactor_webauthn](https://github.com/nextcloud/twofactor_webauthn) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/preferred_providers",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/preferred_providers](https://github.com/nextcloud/preferred_providers) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/external",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/external](https://github.com/nextcloud/external) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/notify_push",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/notify_push](https://github.com/nextcloud/notify_push) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/calendar_resource_management",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/calendar_resource_management](https://github.com/nextcloud/calendar_resource_management) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/globalsiteselector",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/globalsiteselector](https://github.com/nextcloud/globalsiteselector) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/notes",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/notes](https://github.com/nextcloud/notes \"https://github.com/nextcloud/notes\") \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "https://github.com/roundcube/roundcubemail",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/roundcube/roundcubemail](https://github.com/roundcube/roundcubemail) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "https://github.com/nextcloud/files_confidential",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/files_confidential](https://github.com/nextcloud/files_confidential) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "https://github.com/nextcloud/tables",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/tables](https://github.com/nextcloud/tables) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "https://github.com/nextcloud/collectives",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from [https://github.com/nextcloud/collectives](https://github.com/nextcloud/collectives) \u2013 Note that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "nextcloud/files_fulltextsearch_tesseract",
+                "asset_type": "SOURCE_CODE",
+                "eligible_for_bounty": false,
+                "instruction": "Code from https://github.com/nextcloud/files_fulltextsearch_tesseract\nNote that some folders such as tests and so on will not be packaged. Please make sure that the referenced file is thus also existent in our final releases.",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "com.nextcloud.client",
+                "asset_type": "GOOGLE_PLAY_APP_ID",
+                "eligible_for_bounty": false,
+                "instruction": "Our official Android client from [https://play.google.com/store/apps/details?id=com.nextcloud.client](https://play.google.com/store/apps/details?id=com.nextcloud.client \"https://play.google.com/store/apps/details?id=com.nextcloud.client\")\n\n",
+                "max_severity": "medium"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "com.nextcloud.talk2",
+                "asset_type": "GOOGLE_PLAY_APP_ID",
+                "eligible_for_bounty": false,
+                "instruction": "Our official Android Talk client from [https://play.google.com/store/apps/details?id=com.nextcloud.talk2](https://play.google.com/store/apps/details?id=com.nextcloud.talk2)\n\n",
+                "max_severity": "medium"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "it.niedermann.owncloud.notes",
+                "asset_type": "GOOGLE_PLAY_APP_ID",
+                "eligible_for_bounty": false,
+                "instruction": "Our official Android Notes client from [https://play.google.com/store/apps/details?id=it.niedermann.owncloud.notes](https://play.google.com/store/apps/details?id=it.niedermann.owncloud.notes \"https://play.google.com/store/apps/details?id=it.niedermann.owncloud.notes\")\n",
+                "max_severity": "medium"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "Desktop Client",
+                "asset_type": "DOWNLOADABLE_EXECUTABLES",
+                "eligible_for_bounty": false,
+                "instruction": "Issues affecting the Desktop Client available from [https://nextcloud.com/install/#install-clients](https://nextcloud.com/install/#install-clients \"https://nextcloud.com/install/#install-clients\")\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "com.peterandlinda.iOCNotes",
+                "asset_type": "APPLE_STORE_APP_ID",
+                "eligible_for_bounty": false,
+                "instruction": "Our official iOS Nextcloud Notes client from [https://itunes.apple.com/app/id813973264](https://itunes.apple.com/app/id813973264)\n\n",
+                "max_severity": "critical"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "it.twsweb.Nextcloud",
+                "asset_type": "APPLE_STORE_APP_ID",
+                "eligible_for_bounty": false,
+                "instruction": "Our official iOS client from [https://itunes.apple.com/app/nextcloud/id1125420102](https://itunes.apple.com/app/nextcloud/id1125420102 \"https://itunes.apple.com/app/nextcloud/id1125420102\")\n\n",
+                "max_severity": "medium"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "com.nextcloud.Talk",
+                "asset_type": "APPLE_STORE_APP_ID",
+                "eligible_for_bounty": false,
+                "instruction": "Our official iOS Talk client from [https://itunes.apple.com/app/id1296825574](https://itunes.apple.com/app/id1296825574)\n\n",
+                "max_severity": "medium"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "drone.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "Our Drone server contains no sensitive data and we would ask you to not test against our development environments. If you discover a security issue in Drone please report this to [https://github.com/drone/drone](https://github.com/drone/drone \"https://github.com/drone/drone\") instead.\n\n",
+                "max_severity": "none"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "conf.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "This is a legacy system now redirecting to our [eventyay page](https://eventyay.com/e/de88e486/). Please report issues within eventyay directly to [the responsible contacts](https://eventyay.com/imprint/).\n\n",
+                "max_severity": "none"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "cloud.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "[https://cloud.nextcloud.com](https://cloud.nextcloud.com \"https://cloud.nextcloud.com\") is our internal production Nextcloud instance. Please limit testing to your own testing instances.\n\n",
+                "max_severity": "none"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "demo.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "[https://demo.nextcloud.com](https://demo.nextcloud.com \"https://demo.nextcloud.com\") is running on dedicated machines. While you can try to find security vulnerabilities in the demo instances there please verify that they are also exploitable in the current Nextcloud source code. Select then the proper component while reporting.\n\n",
+                "max_severity": "none"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "sentry.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "We would ask you to not test against our development environments. If you discover a security issue in Sentry please report this to https://sentry.io/security/ instead.",
+                "max_severity": "none"
+              }
+            },
+            {
+              "node": {
+                "asset_identifier": "try.nextcloud.com",
+                "asset_type": "URL",
+                "eligible_for_bounty": false,
+                "instruction": "https://try.nextcloud.com is running on dedicated machines. While you can try to find security vulnerabilities in the demo instances there please verify that they are also exploitable in the current Nextcloud source code. Select then the proper component while reporting.",
+                "max_severity": "none"
+              }
+            }
+          ],
+          "pageInfo": {
+            "endCursor": "MTAw",
+            "hasNextPage": true
+          }
+        }
+      }
+    }
+  },
+  "retrieved_utc": "2026-10-27T00:37:40.870420+00:00",
+  "source": "HackerOne public GraphQL (program authority, not a bug-bounty target)",
+  "team": "Nextcloud"
+}

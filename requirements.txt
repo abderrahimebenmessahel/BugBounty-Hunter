@@ -1,0 +1,21 @@
+# Runtime and test dependencies for a reproducible restore.
+#
+# The baseline was verified on CPython 3.14.7 (Windows) with these versions.
+# Install with:  python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
+#
+# The suite needs pytest, requests and cryptography.  hypothesis is imported by
+# some tests but its native module is blocked by Windows Smart App Control on
+# the verification host; the documented run sets
+# PYTEST_ADDOPTS="-p no:hypothesispytest".
+cryptography==50.0.1
+requests==2.34.2
+urllib3==2.7.0
+pytest==9.1.1
+pytest-asyncio==1.4.0
+hypothesis==6.170.5
+requests-toolbelt==1.0.0
+
+# Optional, not installed for the recorded verification:
+#   flask            — the GUI server extra (GUI tests skip without it)
+#   schemathesis     — the Guardian planning extra (NOT_ADOPTED_AS_DISPATCHER)
+#   pytest-subtests  — only needed if unittest subtest reporting is desired

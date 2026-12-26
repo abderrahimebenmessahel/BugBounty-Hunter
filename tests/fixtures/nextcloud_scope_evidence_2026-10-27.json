@@ -1,0 +1,161 @@
+{
+ "coverage": "url_assets",
+ "endpoint": "https://hackerone.com/graphql",
+ "note": "extract of the authoritative fetch; non-URL asset classes were not carried into this fixture",
+ "offers_bounties": true,
+ "retrieved_utc": "2026-10-27T00:37:40.870420+00:00",
+ "source": "HackerOne public GraphQL (program authority; not a bug-bounty target)",
+ "team": "Nextcloud",
+ "url_assets": [
+  {
+   "asset": "help.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "This asset is running Discourse, and as such reports of newly discovered vulnerabilities should be submitted to their program instead: [https://hackerone.com/discourse](https://hackerone.com/discourse \"https://hackerone.com/discourse\") \u2013 Please use this scope only for reporting missing security updates on our Discourse installation."
+  },
+  {
+   "asset": "usercontent.apps.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Note that usercontent.apps.nextcloud.com serves potentially untrusted user content and is always setting a Content-Type of attachment. The source code for the software can be found at [https://github.com/nextcloud/usercontent.apps.nextcloud.com](https://github.com/nextcloud/usercontent.apps.nextcloud.com \"https://github.com/nextcloud/usercontent.apps.nextcloud.com\")"
+  },
+  {
+   "asset": "projects.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")"
+  },
+  {
+   "asset": "lookup.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "The Nextcloud lookup server source code can be found at [https://github.com/nextcloud/lookup-server/](https://github.com/nextcloud/lookup-server/ \"https://github.com/nextcloud/lookup-server/\")"
+  },
+  {
+   "asset": "knowledge.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")"
+  },
+  {
+   "asset": "surveyserver.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "The survey server data processes and stores anonymous statistics about deployed Nextcloud instances. Source code of the server can be found at [https://github.com/nextcloud/survey\\_server](https://github.com/nextcloud/survey_server \"https://github.com/nextcloud/survey\\_server\") and source code of the client at [https://github.com/nextcloud/survey\\_client](https://github.com/nextcloud/survey_client \"https://github.com/nextcloud/survey\\_client\")"
+  },
+  {
+   "asset": "static.apps.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Part of the Nextcloud app store which source code is available from [https://github.com/nextcloud/appstore](https://github.com/nextcloud/appstore \"https://github.com/nextcloud/appstore\"). Note that all apps are cryptographically signed by developers and reports thus usually don't qualify for monetary rewards as they don't affect Nextcloud instances."
+  },
+  {
+   "asset": "apps.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Part of the Nextcloud app store which source code is available from [https://github.com/nextcloud/appstore](https://github.com/nextcloud/appstore \"https://github.com/nextcloud/appstore\"). Note that all apps are cryptographically signed by developers and reports thus usually don't qualify for monetary rewards as they don't affect Nextcloud instances."
+  },
+  {
+   "asset": "updates.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "This domain serves updates to Nextcloud server and the Nextcloud desktop client.\n\n- Client updater server:[https://github.com/nextcloud/client\\_updater\\_server](https://github.com/nextcloud/client_updater_server \"https://github.com/nextcloud/client\\_updater\\_server\")\n- Server updater server: [https://github.com/nextcloud/updater\\_server](https://github.com/nextcloud/updater_server \"https://github.com/nextcloud/updater\\_server\")\n\nWhile updates are cryptographically signed this is still a core part of Nextcloud. We thus pay out monetary rewards for issues affecting the integrity of the system. (e.g. allowing an attacker to announce malicious updates)"
+  },
+  {
+   "asset": "docs.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Static web server serving the generated documentation from [https://github.com/nextcloud/documentation](https://github.com/nextcloud/documentation \"https://github.com/nextcloud/documentation\")"
+  },
+  {
+   "asset": "crm.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")"
+  },
+  {
+   "asset": "support.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "This asset is running Zammad, and as such reports of newly discovered vulnerabilities should be submitted to them: [https://zammad.com/contact](https://zammad.com/contact \"https://zammad.com/contact\") \u2013 Please use this scope only for reporting missing security updates on our Zammad installation.\n\nPlease be extremely careful when testing this server as it is used by our customers as well."
+  },
+  {
+   "asset": "scan.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Runs the web interface for the software used by the Nextcloud security scanner."
+  },
+  {
+   "asset": "lists.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")"
+  },
+  {
+   "asset": "portal.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Portal with support answers by the Nextcloud support team.\n\nPlease be extremely careful when testing this server as it is used by our customers as well."
+  },
+  {
+   "asset": "push-notifications.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Backend behind the push notification proxy for our mobile apps. Our push notifications are End-To-End encrypted and thus an attacker would not be able to gain access to the content of push notifications.\n\nThe push notification proxy client can be found at [https://github.com/nextcloud/notifications](https://github.com/nextcloud/notifications \"https://github.com/nextcloud/notifications\")"
+  },
+  {
+   "asset": "customerupdates.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "This domain serves updates to Nextcloud server and the Nextcloud desktop client.\n\n- Client updater server:[https://github.com/nextcloud/client\\_updater\\_server](https://github.com/nextcloud/client_updater_server \"https://github.com/nextcloud/client\\_updater\\_server\")\n- Server updater server: [https://github.com/nextcloud/updater\\_server](https://github.com/nextcloud/updater_server \"https://github.com/nextcloud/updater\\_server\")\n\nWhile updates are cryptographically signed this is still a core part of Nextcloud. We thus pay out monetary rewards for issues affecting the integrity of the system. (e.g. allowing an attacker to announce malicious updates)"
+  },
+  {
+   "asset": "auth.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")"
+  },
+  {
+   "asset": "logs.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")"
+  },
+  {
+   "asset": "stats.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Internally used system behind SSO. We'd like to ask you to not actively test against our production SSO server. You can find the used software at [http://www.keycloak.org/](http://www.keycloak.org/ \"http://www.keycloak.org/\")"
+  },
+  {
+   "asset": "nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "The nextcloud.com website is running Wordpress and the source code of our theme and adjustments can be found at [https://github.com/nextcloud/nextcloud.com](https://github.com/nextcloud/nextcloud.com \"https://github.com/nextcloud/nextcloud.com\")"
+  },
+  {
+   "asset": "download.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "While updates and downloads are cryptographically signed this is still a core part of Nextcloud. We thus pay out monetary rewards for issues affecting the integrity of the system. (e.g. allowing an attacker replacing arbitrary files on the system)"
+  },
+  {
+   "asset": "pushfeed.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "pushfeed.nextcloud.com is used to push cryptographically signed announcements to administrators of all Nextcloud instances. The source code for the generation of said announcement feeds can be found at [https://github.com/nextcloud/announcer](https://github.com/nextcloud/announcer \"https://github.com/nextcloud/announcer\") and the client at [https://github.com/nextcloud/nextcloud\\_announcements](https://github.com/nextcloud/nextcloud_announcements \"https://github.com/nextcloud/nextcloud\\_announcements\")"
+  },
+  {
+   "asset": "newsletter.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": ""
+  },
+  {
+   "asset": "drone.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "Our Drone server contains no sensitive data and we would ask you to not test against our development environments. If you discover a security issue in Drone please report this to [https://github.com/drone/drone](https://github.com/drone/drone \"https://github.com/drone/drone\") instead."
+  },
+  {
+   "asset": "conf.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "This is a legacy system now redirecting to our [eventyay page](https://eventyay.com/e/de88e486/). Please report issues within eventyay directly to [the responsible contacts](https://eventyay.com/imprint/)."
+  },
+  {
+   "asset": "cloud.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "[https://cloud.nextcloud.com](https://cloud.nextcloud.com \"https://cloud.nextcloud.com\") is our internal production Nextcloud instance. Please limit testing to your own testing instances."
+  },
+  {
+   "asset": "demo.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "[https://demo.nextcloud.com](https://demo.nextcloud.com \"https://demo.nextcloud.com\") is running on dedicated machines. While you can try to find security vulnerabilities in the demo instances there please verify that they are also exploitable in the current Nextcloud source code. Select then the proper component while reporting."
+  },
+  {
+   "asset": "sentry.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "We would ask you to not test against our development environments. If you discover a security issue in Sentry please report this to https://sentry.io/security/ instead."
+  },
+  {
+   "asset": "try.nextcloud.com",
+   "eligible_for_bounty": false,
+   "instruction": "https://try.nextcloud.com is running on dedicated machines. While you can try to find security vulnerabilities in the demo instances there please verify that they are also exploitable in the current Nextcloud source code. Select then the proper component while reporting."
+  }
+ ]
+}

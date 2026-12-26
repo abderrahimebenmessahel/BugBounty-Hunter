@@ -1,0 +1,324 @@
+{
+  "last_reviewed": "2026-11-01T00:00:00+00:00",
+  "name": "zomato-fixture",
+  "notes": "SYNTHETIC FIXTURE \u2014 34/15 scope shape constructed for the offline readiness test; not live campaign evidence.",
+  "platform": "hackerone",
+  "program_id": "2943",
+  "restrictions": [],
+  "reward": {
+    "currency": "USD",
+    "has_bounty": false,
+    "max_reward": null,
+    "min_reward": null
+  },
+  "scope": {
+    "allowed_types": [],
+    "in_scope": [
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "winecellar.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "*.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset01.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset02.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset03.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset04.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset05.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset06.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset07.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset08.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset09.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset10.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset11.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset12.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset13.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset14.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset15.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset16.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset17.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset18.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset19.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset20.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset21.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset22.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset23.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset24.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset25.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset26.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset27.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset28.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset29.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset30.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset31.zomato.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "asset32.zomato.com"
+      }
+    ],
+    "last_validated": "2026-11-01T00:00:00+00:00",
+    "notes": "SYNTHETIC FIXTURE \u2014 public scope shape only.",
+    "out_of_scope": [
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "www.zomatobook.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out01.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out02.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out03.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out04.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out05.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out06.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out07.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out08.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out09.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out10.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out11.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out12.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out13.example.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "out14.example.com"
+      }
+    ],
+    "program_id": "2943",
+    "restrictions": [],
+    "semantics_version": 2,
+    "source": "fixture",
+    "testing_limitations": []
+  },
+  "status": "active",
+  "url": "https://hackerone.com/zomato-fixture"
+}

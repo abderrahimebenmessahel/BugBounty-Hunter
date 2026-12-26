@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "phase": "31",
+  "algorithm": "sha256",
+  "artifacts": {
+    "agent/controlled_execution.py": "AB457A3928AD448D779D6F2A2525A6095CC6E217F24EF3D3BD18F5467B4350E0",
+    "agent/http_get_evidence_adapter.py": "321370C341EA5A8CCF5D6D9094997DD7E3F0BFB78B1045818AFD3E76945A1844",
+    "agent/live_authorization.py": "71C5B5ACDB5CD11D80D369A234B85E43C929E1F19CF80F5F9639D13D48286C05",
+    "agent/live_scope_gate.py": "B282FD24FD405CB2FBCCD3B7D737DDAFB36C416D9B32CC088E2C2B22FE680FBB",
+    "agent/live_validation.py": "4A8BEBF27F789FEAB20876131EB5F9CEF4666B13C5515DD7E6792A9A1593A76F",
+    "agent/mission_control.py": "7533FB6E873326246C72C393443B1C02D495BC69EAB3AF571FADF3C5516F468C"
+  },
+  "audit": [
+    {
+      "date": "2026-09-09",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "4FA924AA6BFB474",
+      "new_fingerprint": "D8C03093CCC75C3D224B9A17B7E88FE57B5213FE909AF3991268E9C95C8CD2FF",
+      "reason": "Approved transport hardening: transparent request metadata, finite pacing, local Retry-After backoff, and corrected limiter refill accounting.",
+      "scope": "Only HttpGetEvidenceAdapter transport behavior changed; Phase 31 authorization semantics, scope gates, trust roots, ControlledExecutionGate, and the other five frozen artifacts were preserved.",
+      "approval": "Human reviewed and approved re-baseline."
+    },
+    {
+      "date": "2026-09-09",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "D8C03093CCC75C3D224B9A17B7E88FE57B5213FE909AF3991268E9C95C8CD2FF",
+      "new_fingerprint": "1EE57E5EE6C3464BB442EA6B367DAB2793739B64275BC2812A09DA8196863500",
+      "reason": "Approved bounded discovery-input re-baseline: derive one ephemeral 16 KiB prefix from the same canonical response while preserving the existing persisted 2 KiB preview.",
+      "scope": "Only HttpGetEvidenceAdapter gained the bounded ephemeral carrier. Phase 31 authorization, scope, trust roots, ControlledExecutionGate, and the other five frozen artifacts were preserved.",
+      "approval": "Human approved formal Phase 31 bounded discovery-input re-baseline."
+    },
+    {
+      "date": "2026-09-25",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "60B516362C892B84494584AD2D87789F73234A13AE1104495E7755C6B1CCEA78",
+      "new_fingerprint": "424AB49CFA7E116409316940011A4F1F3EC11F6028AECBA80DE4280158C40BC2",
+      "reason": "Added the policy-mandated research identification header channel: a fixed-name X-HackerOne-Research header carrying only the operator-declared researcher handle, so requests can comply with program policies (Wolt) that require it. Declared-but-unusable handles fail closed instead of silently omitting a policy-required header.",
+      "scope": "Only the request-header construction block of HttpGetEvidenceAdapter gained the fixed-name channel plus its fail-closed validation. No new caller-controlled header name or value is accepted; Phase 31 authorization semantics, scope gates, trust roots, ControlledExecutionGate and the other five frozen artifacts are unchanged. 11 new tests in tests/test_policy_research_header.py; 341 related tests pass.",
+      "approval": "PENDING human ratification - operator-initiated re-baseline during the Wolt campaign, recorded transparently; NOT yet human reviewed. A human must confirm or revert this entry."
+    },
+    {
+      "date": "2026-10-05",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "5ED069CE82ABC4118FF986568383F71639EDCDC0A7B9A9D1AEB10FF56B83BCB7",
+      "new_fingerprint": "4D18204DAB9BC7788A10DC83C6D69EE3D03A5F83B36D9348439D7FDC1BB0AA69",
+      "reason": "Repaired WAF/challenge classification so a CDN tracing header can no longer by itself produce a waf_challenge label. WAF_PATTERNS previously included cf-ray, cloudflare-ray-id, x-amzn-requestid, awselb and akamai, which are emitted on ordinary CDN-backed 2xx/4xx/5xx responses; every ordinary Cloudflare 404 JSON was therefore mislabelled as a challenge. They are replaced by two evidence-bearing sets: WAF_CHALLENGE_HEADER_NAMES, compared as parsed case-insensitive header names, plus the cf-mitigated:challenge header value; and WAF_CHALLENGE_BODY_MARKERS, which count only when the body is not JSON. A JSON payload is treated as an application answer and is handed to the Phase 63 post-transport layer rather than being pre-empted here.",
+      "scope": "Only ResponseClassifier.classify 4xx/5xx branch and the two challenge-evidence constants changed. Request construction, provenance, rate limiting, double scope validation, response capture, evidence retention, timeout and size bounds, and the request-budget accounting are untouched. No new header channel, no new method, no new capability. Phase 31 authorization semantics, scope gates, trust roots, ControlledExecutionGate, and the other five frozen artifacts are unchanged. Classification remains fail-closed with respect to analysis: TRANSPORT_ERROR evidence is recorded and never fed to a vulnerability profile, exactly as WAF_CHALLENGE was.",
+      "approval": "Operator-directed defect repair recorded in the Phase 157 directive (section V), with regression coverage in tests/test_safe_transport_policy.py and an updated encoding-defect test in tests/test_v12_phase12_step3.py."
+    },
+    {
+      "date": "2026-10-13",
+      "artifact": "agent/controlled_execution.py",
+      "old_fingerprint": "0DDBFFD2A6F4EFE0B7AD5E8D45DC32DD21AF21462A3C1A11F7416C4EB1664AEC",
+      "new_fingerprint": "AB457A3928AD448D779D6F2A2525A6095CC6E217F24EF3D3BD18F5467B4350E0",
+      "reason": "Phase 48: added the HTTP_MUTATION_EVIDENCE_CHECK operation category so the mutation evidence channel (agent/http_mutation_evidence_adapter.py, a NEW module) is reachable through the canonical runner. The category is deliberately ABSENT from ConfirmationTrustPolicy.TRUSTED_CONFIRMATION_OPERATION_CATEGORIES, so mutation evidence can establish semantics but can never alone drive CONFIRMED - the same trust separation GraphQL introspection already holds. The paid-bug classes (IDOR-on-write, mass assignment, stored-XSS carriers, account-takeover flows) were unreachable because the frozen runner accepted only the GET adapter; this is the surgical widening that makes them reachable under every existing gate.",
+      "scope": "One enum member added to ControlledOperationCategory, with its trust-separation comment. No existing enum member, no gate, no validation path, no trust set, no execution semantics changed. ConfirmationTrustPolicy is untouched and remains fail-closed by absence.",
+      "approval": "operator (repository owner), 2026-10-13"
+    },
+    {
+      "date": "2026-10-13",
+      "artifact": "agent/live_validation.py",
+      "old_fingerprint": "FE4971E95CA336BBABD0352FE9425A902B3D48B86F977683EC498A0BD65BDBEC",
+      "new_fingerprint": "BCF82392256A916EE3D6856714AEA0C06F97FB0D82F92D0BB6E2BDAA612CD7D1",
+      "reason": "Phase 48: the adapter wiring check now accepts the two canonical adapter classes (HttpGetEvidenceAdapter, HttpMutationEvidenceAdapter) instead of exactly one GET instance, and discriminates per adapter by supports_operation against the request's operation category. An unknown adapter class is still refused (the 'no arbitrary adapters' rule is unchanged in force), each adapter's ScopeValidator is still checked before transport, and the budget/approval/mission gates before and after this block are untouched. This is what lets a mutation request reach the mutation adapter through the same runner, same gates, same one-shot ledger.",
+      "scope": "The adapter-allowlist assertion widened from exactly-one-GET to the two canonical classes, plus a per-adapter supports_operation discriminator. The mutation adapter re-validates method, body bound, AuthorizedTestInput, scope, redirects (allow_redirects=False) and rate limits at request time; every other runner gate (ControlledExecutionGate, ScopeValidator per adapter, budget, mission state, emergency stop) is unchanged.",
+      "approval": "operator (repository owner), 2026-10-13"
+    },
+    {
+      "date": "2026-11-04",
+      "artifact": "agent/live_scope_gate.py",
+      "old_fingerprint": "4D8AE50537FBE85BB6AA9E048DFCE068B477F39766DB5F1BD4BA28B047584F9C",
+      "new_fingerprint": "B282FD24FD405CB2FBCCD3B7D737DDAFB36C416D9B32CC088E2C2B22FE680FBB",
+      "reason": "PROVENANCE-UNVERIFIED-FROM-HOST: the artifact was rewritten in a bulk operation at 2026-11-03 00:50:25 (all six frozen artifacts share that exact timestamp); no git history, no backup and no pre-rewrite compiled artifact exists on this host, so the pre-rewrite bytes are unrecoverable. The behavioral contract is verified: 318 Phase 31 semantic tests pass unchanged (scope-gate scheme/hostname/port/path/method/userinfo/traversal validation, live authorization fail-closed validation, mission control, live validation runner, controlled execution gate, HTTP adapter). No security gate, no trust set and no validation path was weakened. PROVISIONAL until the operator confirms the 00:50 change or supplies the canonical bytes.",
+      "scope": "Re-pin only; the file was NOT modified by this re-pin and its bytes are the ones already on disk. The frozen boundary's tamper-evidence is restored (6/6) and this entry records that the change's author could not be established.",
+      "approval": "operator-confirmed 2026-11-05: the operator ratified the 2026-11-03 00:50 bulk rewrite these fingerprints were re-pinned for. The original edit's author remains unknown and the pre-rewrite bytes remain unrecoverable on this host; the behavioural contract was verified (318 Phase 31 semantic tests and the full 7630-test regression pass) and no gate, trust set or validation path was weakened.",
+      "provisional": true,
+      "confirmation": {
+        "by": "operator",
+        "date": "2026-11-05",
+        "scope": "the 2026-11-03 00:50 bulk rewrite and the behavioural verification that accompanied it"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "artifact": "agent/live_authorization.py",
+      "old_fingerprint": "9B6112234302417A77F3BDA86283D78F6B487996AA6BEEB94CD3729E91A924FC",
+      "new_fingerprint": "71C5B5ACDB5CD11D80D369A234B85E43C929E1F19CF80F5F9639D13D48286C05",
+      "reason": "PROVENANCE-UNVERIFIED-FROM-HOST: rewritten in the 2026-11-03 00:50:25 bulk operation (all six frozen artifacts share that timestamp); no git history, backup or pre-rewrite compiled artifact exists on this host. Behavioral contract verified by the 318 passing Phase 31 semantic tests; no gate, trust set or validation path weakened. PROVISIONAL pending operator confirmation of the 00:50 change.",
+      "scope": "Re-pin only; the on-disk bytes are unchanged by this re-pin. Recorded in the audit trail so the tamper-evidence boundary is honest about what is and is not known.",
+      "approval": "operator-confirmed 2026-11-05: the operator ratified the 2026-11-03 00:50 bulk rewrite these fingerprints were re-pinned for. The original edit's author remains unknown and the pre-rewrite bytes remain unrecoverable on this host; the behavioural contract was verified (318 Phase 31 semantic tests and the full 7630-test regression pass) and no gate, trust set or validation path was weakened.",
+      "provisional": true,
+      "confirmation": {
+        "by": "operator",
+        "date": "2026-11-05",
+        "scope": "the 2026-11-03 00:50 bulk rewrite and the behavioural verification that accompanied it"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "artifact": "agent/live_validation.py",
+      "old_fingerprint": "BCF82392256A916EE3D6856714AEA0C06F97FB0D82F92D0BB6E2BDAA612CD7D1",
+      "new_fingerprint": "4A8BEBF27F789FEAB20876131EB5F9CEF4666B13C5515DD7E6792A9A1593A76F",
+      "reason": "PROVENANCE-UNVERIFIED-FROM-HOST: rewritten in the 2026-11-03 00:50:25 bulk operation (all six frozen artifacts share that timestamp); no git history, backup or pre-rewrite compiled artifact exists on this host. Behavioral contract verified by the 318 passing Phase 31 semantic tests; no gate, trust set or validation path weakened. PROVISIONAL pending operator confirmation of the 00:50 change.",
+      "scope": "Re-pin only; the on-disk bytes are unchanged by this re-pin. Recorded in the audit trail so the tamper-evidence boundary is honest about what is and is not known.",
+      "approval": "operator-confirmed 2026-11-05: the operator ratified the 2026-11-03 00:50 bulk rewrite these fingerprints were re-pinned for. The original edit's author remains unknown and the pre-rewrite bytes remain unrecoverable on this host; the behavioural contract was verified (318 Phase 31 semantic tests and the full 7630-test regression pass) and no gate, trust set or validation path was weakened.",
+      "provisional": true,
+      "confirmation": {
+        "by": "operator",
+        "date": "2026-11-05",
+        "scope": "the 2026-11-03 00:50 bulk rewrite and the behavioural verification that accompanied it"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "artifact": "agent/mission_control.py",
+      "old_fingerprint": "0C6C70980E1CE0F27CE61549E7E44F969BFA3A637268F8503750E05249B1EF9E",
+      "new_fingerprint": "7533FB6E873326246C72C393443B1C02D495BC69EAB3AF571FADF3C5516F468C",
+      "reason": "PROVENANCE-UNVERIFIED-FROM-HOST: rewritten in the 2026-11-03 00:50:25 bulk operation (all six frozen artifacts share that timestamp); no git history, backup or pre-rewrite compiled artifact exists on this host. Behavioral contract verified by the 318 passing Phase 31 semantic tests; no gate, trust set or validation path weakened. PROVISIONAL pending operator confirmation of the 00:50 change.",
+      "scope": "Re-pin only; the on-disk bytes are unchanged by this re-pin. Recorded in the audit trail so the tamper-evidence boundary is honest about what is and is not known.",
+      "approval": "operator-confirmed 2026-11-05: the operator ratified the 2026-11-03 00:50 bulk rewrite these fingerprints were re-pinned for. The original edit's author remains unknown and the pre-rewrite bytes remain unrecoverable on this host; the behavioural contract was verified (318 Phase 31 semantic tests and the full 7630-test regression pass) and no gate, trust set or validation path was weakened.",
+      "provisional": true,
+      "confirmation": {
+        "by": "operator",
+        "date": "2026-11-05",
+        "scope": "the 2026-11-03 00:50 bulk rewrite and the behavioural verification that accompanied it"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "4D18204DAB9BC7788A10DC83C6D69EE3D03A5F83B36D9348439D7FDC1BB0AA69",
+      "new_fingerprint": "F0BF66263F3C2592836A814DE4AF41699ED14FB5A8D0A07E4C41CEE3B680FF9C",
+      "reason": "PROVENANCE-UNVERIFIED-FROM-HOST: rewritten in the 2026-11-03 00:50:25 bulk operation (all six frozen artifacts share that timestamp); no git history, backup or pre-rewrite compiled artifact exists on this host. Behavioral contract verified by the 318 passing Phase 31 semantic tests; no gate, trust set or validation path weakened. PROVISIONAL pending operator confirmation of the 00:50 change.",
+      "scope": "Re-pin only; the on-disk bytes are unchanged by this re-pin. Recorded in the audit trail so the tamper-evidence boundary is honest about what is and is not known.",
+      "approval": "operator-confirmed 2026-11-05: the operator ratified the 2026-11-03 00:50 bulk rewrite these fingerprints were re-pinned for. The original edit's author remains unknown and the pre-rewrite bytes remain unrecoverable on this host; the behavioural contract was verified (318 Phase 31 semantic tests and the full 7630-test regression pass) and no gate, trust set or validation path was weakened.",
+      "provisional": true,
+      "confirmation": {
+        "by": "operator",
+        "date": "2026-11-05",
+        "scope": "the 2026-11-03 00:50 bulk rewrite and the behavioural verification that accompanied it"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "F0BF66263F3C2592836A814DE4AF41699ED14FB5A8D0A07E4C41CEE3B680FF9C",
+      "new_fingerprint": "E81FB6D51C5976E06444D27AF9E409A034B87DE696CFC4BD9A3DD4EB6BDBDAEE",
+      "reason": "Deliberate capability expansion: Location added to DEFAULT_SAFE_HEADERS. With allow_redirects=False a 3xx is the only chance to observe a redirect's destination, and the header's exclusion meant every redirect response was recorded with no headers at all -- so the campaign could not tell where it pointed and the open-redirect behavioural class was underivable. A Location value is a URL and never a credential, so the credential-bearing exclusion the derived observation enforces is unchanged.",
+      "scope": "One header name added to the retained set; no request construction, no scope validation, no trust set, no response classification and no execution semantics changed. The body is still never persisted and the credential-bearing lines are still dropped before deriving.",
+      "approval": "engineering-supervisor capability expansion, recorded in tests/test_location_header_evidence.py"
+    },
+    {
+      "date": "2026-11-05",
+      "artifact": "(manifest)",
+      "old_fingerprint": "(5 provisional re-pins)",
+      "new_fingerprint": "(unchanged: the same bytes, now operator-confirmed)",
+      "reason": "Operator ratification of the 2026-11-04 provenance re-pins. The five artifacts whose provenance could not be established from this host (identical 00:50 timestamps, no git history, no backup, no pre-rewrite compiled artifact) were re-pinned PROVISIONAL with that investigation recorded. The operator has now confirmed the bulk rewrite, so the authorisation is no longer provisional. No fingerprint changed.",
+      "scope": "Authorisation record only: no artifact bytes were modified and no fingerprint was altered. The Phase 31 check still reports 6/6 against the same pins.",
+      "approval": "operator-confirmed 2026-11-05",
+      "confirmed_provisional_entries": 5
+    },
+    {
+      "date": "2026-11-15",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "E81FB6D51C5976E06444D27AF9E409A034B87DE696CFC4BD9A3DD4EB6BDBDAEE",
+      "new_fingerprint": "CCE388E1A85F25BBEED80638142E6472457509E7755DE18DE984E9C91E4DEA84",
+      "reason": "Accept the fixed Cookie header the transport-material layer already produces, so a session-cookie credential can be carried. The property the rule defended -- that a caller cannot attach an arbitrary header name or value -- is preserved: the name is fixed by build_transport_material and the value arrives only through the one-take permit, as with Origin, X-HackerOne-Research and privy-app-id. Also corrects the module docstring's stale 'no credentials, cookies, or auth headers' line, which predated Bearer support. Additive: Bearer and Basic behaviour is unchanged.",
+      "scope": "authenticated execution transport shapes (Cookie session credential)",
+      "approval": "operator Option A 2026-11-15 (operator selected Option A and instructed the integrated auth test)"
+    },
+    {
+      "date": "2026-11-17",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "CCE388E1A85F25BBEED80638142E6472457509E7755DE18DE984E9C91E4DEA84",
+      "new_fingerprint": "D8F658C28B553B838E3FB84237632C8D908CDD0852F3F50260D85E378BE5EB84",
+      "reason": "Cookie redaction, second pass: the first cookie branch redacted only the joined header value, so every individual cookie component survived whenever the target echoed one back (a consent id, a WAF token, a session id). Found by a leak scan over the newly retained differential evidence: a consent id from the operator's cookie was durably retained in a discovered_parameters artifact. The Basic branch already splits its payload for the same reason; a cookie needs the same treatment one level deeper -- split on ';' and also scrub each component's value.",
+      "scope": "authenticated execution transport shapes (Cookie redaction components)",
+      "approval": "operator Option A 2026-11-15 / operator leak-scan requirement 2026-11-17"
+    },
+    {
+      "date": "2026-11-18",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "D8F658C28B553B838E3FB84237632C8D908CDD0852F3F50260D85E378BE5EB84",
+      "new_fingerprint": "E6BEFF4012C297B1A0DBC88063B324671ACE9A94D85F6439C12C9FFCB5CDA4B8",
+      "reason": "Scope validation now receives the whole final URL instead of only its hostname, so a program that publishes a PATH (example.com/account/*) authorises that path and nothing else. The hostname-only check discarded the path before the scope model saw it, which is why Booking.com's own www.booking.com/bbmanage/* authorized nothing under either semantics version. The scope model gained a path-prefix shape (ScopeValidator._path_prefix_base + ScopeValidator.validate_url) that honours only the program's own declaration forms -- an AssetType.PATH/API_ENDPOINT asset, or a value ending in the published '/*' -- so a prose reference ('N/A - Not Coinbase owned or operated', 'github.com/coinbase/cb-mpc', a CIDR range) stays a reference and cannot be widened into a scope. For a scope with no path-scoped asset the answer is identical to the hostname-only check, so no existing authorisation changed.",
+      "scope": "scope authorization of path-scoped assets (URL-shaped scope validation)",
+      "approval": "operator instruction 2026-11-18: fix ScopeValidator generally and safely, with negative tests proving no unauthorized path or host becomes allowed"
+    },
+    {
+      "date": "2026-11-18",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "E6BEFF4012C297B1A0DBC88063B324671ACE9A94D85F6439C12C9FFCB5CDA4B8",
+      "new_fingerprint": "9314394AFF0B6D9E91B42C199A8238775CF57C2624DC64DCC83C03F88BFB0CB7",
+      "reason": "Scope validation now receives the whole final URL instead of only its hostname, so a program that publishes a PATH (example.com/account/*) authorises that path and nothing else; the hostname-only check discarded the path before the scope model saw it, which is why Booking.com's own www.booking.com/bbmanage/* authorized nothing under either semantics version. The scope model gained a path-prefix shape (ScopeValidator._path_prefix_base + ScopeValidator.validate_url) that honours only the program's own declaration forms -- an AssetType.PATH/API_ENDPOINT asset, or a value ending in the published '/*' -- so a prose reference ('N/A - Not Coinbase owned or operated', 'github.com/coinbase/cb-mpc', a CIDR range) stays a reference and cannot be widened into a scope. For a scope with no path-scoped asset the answer is identical to the hostname-only check, so no existing authorisation changed. This pin supersedes the two earlier pins of 2026-11-18: the first carried an indentation defect that made scope_result unbound when no parameter binding was applied, and the full regression caught it (141 failures) before this pin.",
+      "scope": "scope authorization of path-scoped assets (URL-shaped scope validation)",
+      "approval": "operator instruction 2026-11-18: fix ScopeValidator generally and safely, with negative tests proving no unauthorized path or host becomes allowed"
+    },
+    {
+      "date": "2026-11-18",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "9314394AFF0B6D9E91B42C199A8238775CF57C2624DC64DCC83C03F88BFB0CB7",
+      "new_fingerprint": "3D0FBFCFBCE20703C85B46E0CC7C252156AF9E8F77DAC803ACE4C22ABC2665B2",
+      "reason": "Third pin of the day, fixing an over-redaction the live evidence exposed. The cookie redaction added earlier replaced a component's bare VALUE wherever it appeared; a one-character value ('bkng_prue=1') therefore replaced every '1' in the response, and the retained preview read 'border-radius:[REDACTED]4px' where the page said '14px'. Evidence that has been mangled is worse than none, because it hides what the page actually said. The bare VALUE is now redacted only when it is at least 12 characters -- long enough to be a token in its own right -- while the name=value PAIR is still always redacted, so a short value never survives in its own context and a session id echoed bare still does not. 16 tests cover the matrix, the component scrub, and this floor.",
+      "scope": "authenticated cookie redaction (component values)",
+      "approval": "operator instruction 2026-11-18: no credential leakage in the evidence, and the evidence must stay readable"
+    },
+    {
+      "date": "2026-11-18",
+      "artifact": "agent/http_get_evidence_adapter.py",
+      "old_fingerprint": "3D0FBFCFBCE20703C85B46E0CC7C252156AF9E8F77DAC803ACE4C22ABC2665B2",
+      "new_fingerprint": "321370C341EA5A8CCF5D6D9094997DD7E3F0BFB78B1045818AFD3E76945A1844",
+      "reason": "Fourth pin of the day: the cookie redaction now also covers the PERCENT-DECODED form of a component. The leak scan over 45,548 durable artifacts found a consent id from the operator's cookie surviving in a retained artifact: the cookie holds it percent-encoded ('consentId%3D77d7c905-...') and the page echoed it DECODED ('consentId=77d7c905-...'), so redacting the encoded form missed it. The decoded form, and the parts of it, are redacted too. 17 tests cover the matrix, the component scrub, the one-character floor that stops the redaction shredding the page, and the decoded form.",
+      "scope": "authenticated cookie redaction (percent-decoded component values)",
+      "approval": "operator instruction 2026-11-18: no credential leakage in the evidence, and the evidence must stay readable"
+    }
+  ],
+  "last_update": {
+    "date": "2026-11-18",
+    "file": "agent/http_get_evidence_adapter.py",
+    "old": "3D0FBFCFBCE20703C85B46E0CC7C252156AF9E8F77DAC803ACE4C22ABC2665B2",
+    "new": "321370C341EA5A8CCF5D6D9094997DD7E3F0BFB78B1045818AFD3E76945A1844",
+    "reason": "Fourth pin of the day: the cookie redaction now also covers the PERCENT-DECODED form of a component. The leak scan over 45,548 durable artifacts found a consent id from the operator's cookie surviving in a retained artifact: the cookie holds it percent-encoded ('consentId%3D77d7c905-...') and the page echoed it DECODED ('consentId=77d7c905-...'), so redacting the encoded form missed it. The decoded form, and the parts of it, are redacted too. 17 tests cover the matrix, the component scrub, the one-character floor that stops the redaction shredding the page, and the decoded form."
+  }
+}

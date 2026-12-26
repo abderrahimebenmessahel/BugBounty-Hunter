@@ -1,0 +1,6 @@
+# Byte-exact checks in this repository (the Phase 31 frozen SHA-256 manifest
+# in tools/phase31_frozen_fingerprints.json and the regression hash pins in the
+# test suite) were recorded over CRLF working-tree bytes from a Windows
+# checkout. Pin the working-tree end-of-line conversion so those byte-exact
+# checks reproduce identically on Linux, macOS and Windows.
+* text=auto eol=crlf

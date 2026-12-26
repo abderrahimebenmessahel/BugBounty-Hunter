@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>BugBounty-Hunter — Operator Console</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="bbh-shell" id="shell" data-collapsed="false" data-nav-open="false">
+    <div class="bbh-nav-scrim" data-action="close-nav"></div>
+
+    <!-- ============================ SIDEBAR ============================ -->
+    <aside class="bbh-sidebar" id="sidebar" aria-label="Primary">
+      <div class="bbh-brand">
+        <div class="bbh-brand-mark" aria-hidden="true">BH</div>
+        <div class="bbh-brand-text">
+          <div class="bbh-brand-name">BugBounty-Hunter</div>
+          <div class="bbh-brand-sub" id="brand-version">operator console</div>
+        </div>
+      </div>
+
+      <nav class="bbh-nav" id="nav" aria-label="Sections"></nav>
+
+      <div class="bbh-sidebar-foot">
+        <div class="bbh-boundary-mini" title="Outbound sockets opened by this GUI">
+          <i class="bbh-dot" id="dot-network" data-state="ok"></i>
+          <span id="boundary-network">egress 0</span>
+        </div>
+        <div class="bbh-boundary-mini" title="Authorization envelopes issued by this GUI">
+          <i class="bbh-dot" id="dot-authority" data-state="ok"></i>
+          <span id="boundary-authority">authority 0</span>
+        </div>
+        <div class="bbh-boundary-mini" title="Phase 31 controlled-execution gate">
+          <i class="bbh-dot" id="dot-phase31" data-state="unknown"></i>
+          <span id="boundary-phase31">phase31 …</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================= MAIN ============================== -->
+    <div class="bbh-main">
+      <header class="bbh-header">
+        <button class="bbh-icon-btn" id="nav-toggle" aria-label="Toggle navigation"
+                title="Toggle navigation (Ctrl+B)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M2 4h12M2 8h12M2 12h12"/>
+          </svg>
+        </button>
+
+        <div class="bbh-search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/>
+          </svg>
+          <input id="global-search" type="search" placeholder="Search campaigns, targets, evidence, programs…"
+                 autocomplete="off" aria-label="Global search">
+          <span class="bbh-search-kbd">/</span>
+        </div>
+
+        <div class="bbh-header-spacer"></div>
+
+        <div class="bbh-context-chip" id="context-chip" title="Active program context">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 1.5 14.5 5v6L8 14.5 1.5 11V5z"/>
+          </svg>
+          <span class="bbh-ellipsis" id="context-label">no program context</span>
+        </div>
+
+        <button class="bbh-icon-btn" id="notif-btn" aria-label="Notifications"
+                title="Notifications" style="position:relative">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 7a4 4 0 0 1 8 0v3l1.2 2H2.8L4 10z"/><path d="M6.5 13.5a1.6 1.6 0 0 0 3 0"/>
+          </svg>
+          <span id="notif-dot" style="position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--danger);display:none"></span>
+        </button>
+
+        <button class="bbh-icon-btn" id="theme-btn" aria-label="Toggle colour theme"
+                title="Toggle theme">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" id="theme-icon">
+            <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3 5.5 5.5 0 1 0 13 9.5z"/>
+          </svg>
+        </button>
+
+        <div class="bbh-conn" id="conn-indicator" title="Loopback API connection state">
+          <i class="bbh-dot" id="dot-conn" data-state="unknown"></i>
+          <span id="conn-label">connecting</span>
+        </div>
+      </header>
+
+      <div class="bbh-crumbs" id="crumbs"></div>
+
+      <main class="bbh-scroll" id="scroll-region" tabindex="-1">
+        <div class="bbh-view" id="view" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- drawer / modal / toasts are mounted by components.js -->
+  <div class="bbh-drawer-scrim" id="drawer-scrim" data-action="close-drawer"></div>
+  <aside class="bbh-drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details"></aside>
+  <div class="bbh-modal" id="modal" role="dialog" aria-modal="true"></div>
+  <div class="bbh-toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

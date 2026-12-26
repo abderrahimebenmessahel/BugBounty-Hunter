@@ -1,0 +1,26 @@
+{
+  "data": [
+    {
+      "id": "scope-p1-1",
+      "type": "structured_scope",
+      "attributes": {
+        "asset_identifier": "page1.example.com",
+        "asset_type": "URL",
+        "eligible_for_bounty": true,
+        "eligible_for_submission": true,
+        "instruction": "Page 1 scope",
+        "confidentiality_requirement": "high",
+        "integrity_requirement": "high",
+        "availability_requirement": "medium",
+        "max_severity": "critical",
+        "created_at": "2024-01-01T00:00:00Z",
+        "updated_at": "2024-01-15T00:00:00Z",
+        "reference": "ref-p1-1"
+      }
+    }
+  ],
+  "links": {
+    "next": "/v1/hackers/programs/test-program/structured_scopes?page[number]=2&page[size]=100",
+    "prev": null
+  }
+}
