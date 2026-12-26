@@ -1,0 +1,60 @@
+{
+  "_fixture": "SYNTHETIC FIXTURE \u2014 documented endpoint templates only; not campaign evidence",
+  "documented_operations": {
+    "/Contacts/{id}": [
+      "get"
+    ],
+    "/Emails/{id}": [
+      "get"
+    ],
+    "/Events/{id}": [
+      "get"
+    ],
+    "/FileAttachments/{id}": [
+      "get"
+    ],
+    "/Leads/{id}": [
+      "get"
+    ],
+    "/Notes/{id}": [
+      "get"
+    ],
+    "/Opportunities/{id}": [
+      "get"
+    ],
+    "/Organisations/{id}": [
+      "get"
+    ],
+    "/Product/{id}": [
+      "get"
+    ],
+    "/Projects/{id}": [
+      "get"
+    ],
+    "/Prospect/{id}": [
+      "get"
+    ],
+    "/Quotation/{id}": [
+      "get"
+    ],
+    "/Tasks/{id}": [
+      "get"
+    ],
+    "/TeamMembers/{id}": [
+      "get"
+    ],
+    "/Teams/{id}": [
+      "get"
+    ],
+    "/Ticket/{id}": [
+      "get"
+    ],
+    "/Users/{id}": [
+      "get"
+    ]
+  },
+  "documented_servers": [
+    "https://api.na1.insightly.com",
+    "https://api.insightly.com"
+  ]
+}

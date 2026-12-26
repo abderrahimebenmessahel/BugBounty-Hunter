@@ -1,0 +1,14 @@
+{
+  "_fixture": "SYNTHETIC FIXTURE \u2014 preserves the historical claim STATUS only; it is not evidence of a live validation.",
+  "entries": [
+    {
+      "event": "First Controlled HackerOne Live Validation",
+      "evidence_classification": "D",
+      "independent_verification": "NO \u2014 no independent verification exists",
+      "live_authorization_granted": false,
+      "phase": "15C.8.4",
+      "status": "CLAIMED \u2014 NOT INDEPENDENTLY VERIFIED"
+    }
+  ],
+  "schema_version": "1.0"
+}

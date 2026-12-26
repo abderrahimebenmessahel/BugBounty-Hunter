@@ -1,0 +1,210 @@
+--- a/agent/campaign_scheduler.py
++++ b/agent/campaign_scheduler.py
+@@ -724,6 +724,10 @@
+         # durable.  The queue is flushed by _persist, never by _settle (which
+         # runs before the atomic write).
+         self._pending_rate_deferrals: List[Dict[str, Any]] = []
++        #: The fencing token granted by the durable worker lease.
++        #: A renewal or release presents it; a same-id claim without
++        #: it is refused rather than trusted.
++        self._lease_token: int = 0
+ 
+ 
+     # -- the worker lease -----------------------------------------------------
+@@ -731,76 +735,115 @@
+     def claim_campaign(self, worker_id: str,
+                        lease_seconds: int = 300,
+                        owner_pid: int = 0) -> Optional[str]:
+-        """Claim this campaign for one worker, or return a refusal reason.
+-
+-        The lease is a durable file: a second worker (the supervisor after a
+-        restart, a second supervisor, a manual CLI run) refuses rather than
+-        runs the same campaign concurrently.  A lease whose holder's
+-        process is no longer alive is not a live claim -- it is retaken, so
+-        a crashed worker never blocks the campaign forever.  A lease whose
+-        holder is alive and fresh is refused for exactly as long as it is
+-        fresh.
++        """Claim this campaign through the fenced worker lease.
++
++        The lease module refuses a torn record and a same-id claim without a
++        matching fencing token, and advances the token on a takeover.  A
++        refusal is returned in the same human-readable shape this method has
++        always returned, so every caller keeps its contract.
+         """
+-        path = self.root / "worker.json"
+-        now = self._clock()
+-        if path.is_file():
+-            try:
+-                held = json.loads(path.read_text(encoding="utf-8"))
+-            except (OSError, ValueError):
+-                held = {}
+-            held_until = float(held.get("lease_until", 0.0) or 0.0)
+-            holder_pid = int(held.get("owner_pid", 0) or 0)
+-            holder = str(held.get("worker_id", ""))
+-            if holder != worker_id:
+-                alive = holder_pid > 0 and _pid_alive(holder_pid)
+-                if holder_pid and not alive:
+-                    # The holder's process is gone: the lease is stale and
+-                    # is retaken rather than blocking recovery.
+-                    pass
+-                elif held_until > now:
+-                    return ("campaign %s is held by worker %r (pid %d) "
+-                            "until %.0f; a second worker must not run it "
+-                            "concurrently"
+-                            % (self.campaign_id, holder, holder_pid,
+-                               held_until))
+-        payload = {"campaign_id": self.campaign_id, "worker_id": worker_id,
+-                   "owner_pid": int(owner_pid or 0),
+-                   "claimed_at": now, "lease_until": now + lease_seconds}
+-        self.root.mkdir(parents=True, exist_ok=True)
+-        path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
++        from agent.worker_lease import (
++            LeaseCorrupt, LeaseError, LeaseRefused, WorkerLease)
++        lease = WorkerLease(self.root, campaign_id=self.campaign_id,
++                            current_epoch=self._clock,
++                            pid_alive=lambda pid: _pid_alive(pid))
++        try:
++            grant = lease.claim(
++                worker_id, lease_seconds=lease_seconds,
++                owner_pid=owner_pid,
++                fencing_token=(self._lease_token or None))
++        except LeaseRefused as exc:
++            return str(exc)
++        except LeaseCorrupt as exc:
++            return ("campaign %s has an unreadable worker lease (%s); it "
++                    "must be quarantined before any worker claims it"
++                    % (self.campaign_id, exc))
++        except LeaseError as exc:
++            # Lock contention or a lock-file failure is a refusal to claim,
++            # never a reason to run the campaign unlocked or crash the run.
++            return ("campaign %s could not acquire its worker lease: %s"
++                    % (self.campaign_id, exc))
+         self.worker_id = worker_id
++        self._lease_token = grant.fencing_token
+         return None
++
++    def adopt_worker_lease(self, worker_id: str, fencing_token: int) -> bool:
++        """Adopt a lease generation a repair already claimed.
++
++        A recovery worker may claim through :class:`WorkerLease` directly
++        (quarantining a torn record first).  This method verifies that the
++        presented generation is the current one before the scheduler uses it,
++        so adoption is proof of the lease, not a bypass of it.
++        """
++        from agent.worker_lease import WorkerLease
++        if not WorkerLease(
++                self.root, campaign_id=self.campaign_id,
++                current_epoch=self._clock,
++                pid_alive=lambda pid: _pid_alive(pid)).validate(
++                    worker_id, fencing_token):
++            return False
++        self.worker_id = worker_id
++        self._lease_token = int(fencing_token)
++        return True
+ 
+     def renew_campaign_lease(self, worker_id: str,
+                              lease_seconds: int = 300,
+                              owner_pid: int = 0) -> None:
+-        """Extend the lease this worker already holds."""
+-        current = self.lease_holder() or {}
+-        if str(current.get("worker_id", "")) != worker_id:
++        """Extend the lease this worker already holds.
++
++        A renewal is a claim presenting the fencing token granted at claim
++        time; the module refuses a stale token or a different worker id.
++        """
++        if str(worker_id) != str(self.worker_id):
+             return
+-        self.claim_campaign(worker_id, lease_seconds,
+-                            owner_pid=owner_pid)
++        self.claim_campaign(worker_id, lease_seconds, owner_pid=owner_pid)
+ 
+     def release_campaign_lease(self, worker_id: str) -> None:
+-        """Release the lease when a worker finishes or yields."""
+-        path = self.root / "worker.json"
+-        if not path.is_file():
++        """Release the generation this worker was granted.
++
++        The finished-worker path historically released by id alone.  When
++        this instance holds a token it is enforced; when a fresh instance
++        only knows the id, ``release_by_worker`` keeps the old contract
++        (it still refuses a torn record or a different holder).
++        """
++        from agent.worker_lease import LeaseError, WorkerLease
++        lease = WorkerLease(self.root, campaign_id=self.campaign_id,
++                            current_epoch=self._clock,
++                            pid_alive=lambda pid: _pid_alive(pid))
++        try:
++            if self._lease_token:
++                lease.release(worker_id, self._lease_token)
++            else:
++                lease.release_by_worker(worker_id)
++        except LeaseError:
++            # A release that cannot take the lock is a no-op; the lease will
++            # expire or be fenced, and the worker must not crash on it.
+             return
++        if str(worker_id) == str(self.worker_id):
++            self.worker_id = ""
++            self._lease_token = 0
++
++    def lease_holder(self) -> Optional[Dict[str, Any]]:
++        """The current lease as a plain record, or None.
++
++        A torn record is reported as an *unreadable holder*, not as "no
++        holder": the takeover check in ``_iterate`` must stop rather than run
++        beside a lease whose owner cannot be established, and the claim path
++        returns the quarantine refusal.
++        """
++        from agent.worker_lease import LeaseCorrupt, WorkerLease
+         try:
+-            held = json.loads(path.read_text(encoding="utf-8"))
+-        except (OSError, ValueError):
+-            return
+-        if str(held.get("worker_id", "")) == worker_id:
+-            path.unlink(missing_ok=True)
+-
+-    def lease_holder(self) -> Optional[Dict[str, Any]]:
+-        path = self.root / "worker.json"
+-        if not path.is_file():
+-            return None
+-        try:
+-            return json.loads(path.read_text(encoding="utf-8"))
+-        except (OSError, ValueError):
+-            return None
++            record = WorkerLease(
++                self.root, campaign_id=self.campaign_id,
++                current_epoch=self._clock,
++                pid_alive=lambda pid: _pid_alive(pid)).read()
++        except LeaseCorrupt:
++            return {"campaign_id": self.campaign_id,
++                    "worker_id": "__unreadable_lease__",
++                    "owner_pid": 0,
++                    "lease_until": float("inf"),
++                    "corrupt": True}
++        return record.to_dict() if record is not None else None
+ 
+     # -- persistence ---------------------------------------------------------
+ 
+@@ -2130,6 +2173,22 @@
+ 
+     def _iterate(self, state: SchedulerState) -> SchedulerState:
+         """One scheduling step.  Deterministic; every effect is recorded."""
++        if self.worker_id and self._lease_token:
++            from agent.worker_lease import WorkerLease
++            if not WorkerLease(
++                    self.root, campaign_id=self.campaign_id,
++                    current_epoch=self._clock,
++                    pid_alive=lambda pid: _pid_alive(pid)).owns_generation(
++                        self.worker_id, self._lease_token):
++                state.events = self._record(state, ({
++                    "event": "worker_lease_fenced",
++                    "worker_id": self.worker_id,
++                    "at": _utc_now(),
++                },))
++                return self._finish(
++                    state, CampaignStatus.STOPPED,
++                    "this worker's lease generation is no longer current; it "
++                    "stopped before mutating the campaign")
+         if self.worker_id:
+             held = self.lease_holder() or {}
+             holder = str(held.get("worker_id", ""))

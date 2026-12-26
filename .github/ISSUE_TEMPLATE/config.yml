@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability in this project (private)
+    url: https://github.com/abderrahimebenmessahel/BugBounty-Hunter/security/advisories/new
+    about: Report project vulnerabilities privately via GitHub Security Advisories. Never post secrets or target data in a public issue.
+  - name: Read the ethics and responsible-use policy
+    url: https://github.com/abderrahimebenmessahel/BugBounty-Hunter/blob/main/ETHICS.md
+    about: This project is for authorized, scope-limited testing only. Read ETHICS.md before using the software.

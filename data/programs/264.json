@@ -1,0 +1,41 @@
+{
+  "last_reviewed": "2026-11-01T00:00:00+00:00",
+  "name": "gitlab-fixture",
+  "notes": "SYNTHETIC FIXTURE \u2014 constructed for offline tests; not live campaign evidence.",
+  "platform": "hackerone",
+  "program_id": "264",
+  "restrictions": [],
+  "reward": {
+    "currency": "USD",
+    "has_bounty": false,
+    "max_reward": null,
+    "min_reward": null
+  },
+  "scope": {
+    "allowed_types": [],
+    "in_scope": [
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "gitlab.com"
+      },
+      {
+        "asset_type": "url",
+        "authoritative_value": "",
+        "description": "",
+        "value": "*.gitlab.com"
+      }
+    ],
+    "last_validated": "2026-11-01T00:00:00+00:00",
+    "notes": "SYNTHETIC FIXTURE \u2014 public scope shape only.",
+    "out_of_scope": [],
+    "program_id": "264",
+    "restrictions": [],
+    "semantics_version": 2,
+    "source": "fixture",
+    "testing_limitations": []
+  },
+  "status": "active",
+  "url": "https://hackerone.com/gitlab-fixture"
+}

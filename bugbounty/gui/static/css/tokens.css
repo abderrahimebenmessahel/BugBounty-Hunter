@@ -1,0 +1,129 @@
+/* ==========================================================================
+   BugBounty-Hunter operator GUI — design tokens.
+
+   One source of truth for colour, type, spacing and radius.  Light mode is an
+   explicit override block; everything else inherits from the dark defaults so
+   a new component cannot invent a fifth shade of grey.
+   ========================================================================== */
+
+:root {
+  /* -- surfaces (dark security-operations palette) --------------------- */
+  --bg:              #0b0e13;
+  --bg-raised:       #11161e;
+  --panel:           #151b25;
+  --panel-2:         #1a2230;
+  --panel-hover:     #1f2937;
+  --border:          #232d3b;
+  --border-strong:   #2f3b4d;
+
+  /* -- text ------------------------------------------------------------- */
+  --text:            #e6ebf2;
+  --text-secondary:  #a7b2c2;
+  --text-muted:      #75819a;
+  --text-inverse:    #0b0e13;
+
+  /* -- accents (restrained) -------------------------------------------- */
+  --accent:          #4c8dff;
+  --accent-soft:     rgba(76, 141, 255, .14);
+  --accent-2:        #2dd4bf;
+  --focus-ring:      rgba(76, 141, 255, .55);
+
+  /* -- semantic status (used for every badge) -------------------------- */
+  --ok:              #3fb950;
+  --ok-soft:         rgba(63, 185, 80, .14);
+  --warn:            #d29922;
+  --warn-soft:       rgba(210, 153, 34, .15);
+  --danger:          #f85149;
+  --danger-soft:     rgba(248, 81, 73, .14);
+  --info:            #58a6ff;
+  --info-soft:       rgba(88, 166, 255, .14);
+  --trust:           #bc8cff;
+  --trust-soft:      rgba(188, 140, 255, .15);
+  --neutral:         #8b949e;
+  --neutral-soft:    rgba(139, 148, 158, .14);
+  --frozen:          #79c0ff;
+  --frozen-soft:     rgba(121, 192, 255, .15);
+
+  /* -- typography ------------------------------------------------------- */
+  --font-sans:       "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+                     "Helvetica Neue", Arial, sans-serif;
+  --font-mono:       "SFMono-Regular", "JetBrains Mono", Consolas,
+                     "Liberation Mono", Menlo, monospace;
+  --fs-xs:           11px;
+  --fs-sm:           12px;
+  --fs-base:         13.5px;
+  --fs-md:           15px;
+  --fs-lg:           18px;
+  --fs-xl:           23px;
+  --lh:              1.5;
+  --tracking:        .01em;
+
+  /* -- spacing scale ---------------------------------------------------- */
+  --s-1:  4px;  --s-2:  8px;  --s-3: 12px;  --s-4: 16px;
+  --s-5:  20px; --s-6: 24px; --s-7: 32px; --s-8: 40px;
+
+  /* -- shape + shadow --------------------------------------------------- */
+  --radius:          8px;
+  --radius-sm:       5px;
+  --radius-lg:       12px;
+  --shadow:          0 4px 14px rgba(0, 0, 0, .35);
+  --shadow-lg:       0 14px 44px rgba(0, 0, 0, .5);
+
+  /* -- layout measures -------------------------------------------------- */
+  --sidebar-w:       246px;
+  --sidebar-w-collapsed: 56px;
+  --header-h:        54px;
+
+  /* -- motion (subtle) -------------------------------------------------- */
+  --t-fast:          120ms ease;
+  --t:               180ms ease;
+}
+
+/* -- light theme: an explicit override block ---------------------------- */
+[data-theme="light"] {
+  --bg:              #f4f6fa;
+  --bg-raised:       #eaeef5;
+  --panel:           #ffffff;
+  --panel-2:         #f7f9fc;
+  --panel-hover:     #eef2f8;
+  --border:          #d7dee9;
+  --border-strong:   #c2ccd9;
+
+  --text:            #141a24;
+  --text-secondary:  #49566a;
+  --text-muted:      #6d7b90;
+  --text-inverse:    #ffffff;
+
+  --accent:          #1f5fd6;
+  --accent-soft:     rgba(31, 95, 214, .10);
+  --accent-2:        #0f9c8b;
+  --focus-ring:      rgba(31, 95, 214, .45);
+
+  --ok:              #1c7c33;
+  --warn:            #9a6200;
+  --danger:          #c6302a;
+  --info:            #1f5fd6;
+  --trust:           #7a3fd1;
+  --neutral:         #5c6a7e;
+
+  --ok-soft:         rgba(28, 124, 51, .12);
+  --warn-soft:       rgba(154, 98, 0, .13);
+  --danger-soft:     rgba(198, 48, 42, .11);
+  --info-soft:       rgba(31, 95, 214, .11);
+  --trust-soft:      rgba(122, 63, 209, .12);
+  --neutral-soft:    rgba(92, 106, 126, .12);
+  --frozen-soft:     rgba(31, 95, 214, .12);
+
+  --shadow:          0 4px 14px rgba(20, 26, 36, .10);
+  --shadow-lg:       0 14px 44px rgba(20, 26, 36, .16);
+}
+
+/* -- status → token mapping (single place components reference) -------- */
+:root {
+  --st-pass:         var(--ok);
+  --st-pass-soft:    var(--ok-soft);
+  --st-fail:         var(--danger);
+  --st-fail-soft:    var(--danger-soft);
+  --st-unknown:      var(--neutral);
+  --st-unknown-soft: var(--neutral-soft);
+}

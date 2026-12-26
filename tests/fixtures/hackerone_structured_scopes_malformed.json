@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "scope-malformed",
+      "type": "structured_scope",
+      "attributes": {
+        "asset_identifier": "malformed.example.com",
+        "asset_type": "INVALID_TYPE",
+        "eligible_for_bounty": "not_a_boolean",
+        "confidentiality_requirement": "invalid"
+      }
+    }
+  ],
+  "links": {
+    "next": null,
+    "prev": null
+  }
+}

@@ -1,0 +1,90 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs (keep dir, ignore contents)
+logs/*.log
+
+# Bridge runtime state — the daemon's live session log and queues (session
+# data, never source; the rotation journal on disk is the provenance, not
+# the raw PTY stream).
+data/hermes_bridge/
+
+# Vendored sources, caches and regenerable artifacts (not project source)
+data/matomo-src/
+data/deriv-src/
+data/h1meta/
+data/policy_cache.json
+.phase35-validation/
+# data/reconstruction/ is committed only as a synthetic fixture in the
+# sanitized baseline; real reconstruction evidence is not distributed.
+
+# Runtime data — keep structure, ignore persisted state
+data/programs/*.json
+data/scope/*.json
+data/findings/*.json
+data/checkpoints/*.json
+
+# Synthetic fixtures committed for the hermetic test surface.  Every one is
+# labelled SYNTHETIC FIXTURE in its notes or a sibling README; none is live
+# campaign evidence.
+!data/programs/13291.json
+!data/programs/264.json
+!data/programs/44045.json
+!data/programs/1078.json
+!data/programs/2943.json
+!data/programs/48043.json
+!data/programs/59176.json
+!data/programs/73506.json
+!data/reconstruction/
+!data/reconstruction/**
+
+# Reports
+reports/*.html
+reports/*.pdf
+reports/*.md
+
+# Test artefacts
+.pytest_cache/
+.coverage
+htmlcov/
+.regtmp-*/
+
+# Test-generated runtime state (never source, never evidence)
+orchestrator_state_*.json
+data/campaign_testprog/
+data/dedup_checks.json
+data/validation-p21/p213_execution_record.json
+data/campaign_insightly/v1_tenant_differential/
+data/campaign_vercel/v1_tenant_differential/
+
+# 2026-12-04 Booking readiness runtime (public scope + prepared roots; never
+# committed, never distributed)
+data/programs/1078.json
+data/campaign_studio/
+data/orchestration/
+.scope_evidence/bookingcom.json

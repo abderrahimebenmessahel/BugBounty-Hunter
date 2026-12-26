@@ -1,0 +1,76 @@
+{
+  "schema": "bbh-operator-evidence-contract-v1",
+  "note": "Tests that exercise a pinned historical artifact skip when that artifact is absent from the sanitized checkout. The real bytes are quarantined operator-locally; synthesizing them would change the published reconstruction/binding identities and would fabricate evidence. Each entry names the exact missing path(s) and why they cannot be substituted. This file is a fixture contract, not an excuse: when the path is present, the test runs.",
+  "entries": [
+    {
+      "module": "tests/test_provenance_aware_evidence_admission.py",
+      "missing": [
+        "data/reconstruction/nextcloud-historical-v1/sources/_phase79b_results.json"
+      ],
+      "reason": "pinned historical reconstruction sources are quarantined with the operator evidence; the reconstruction id and the five source digests are fixed by the published record, so synthetic bytes cannot preserve them"
+    },
+    {
+      "module": "tests/test_historical_reconstruction_import.py",
+      "missing": [
+        "data/reconstruction/nextcloud-historical-v1/sources/_phase79b_results.json"
+      ],
+      "reason": "pinned historical reconstruction sources are quarantined with the operator evidence; the reconstruction id and the five source digests are fixed by the published record, so synthetic bytes cannot preserve them"
+    },
+    {
+      "module": "tests/test_historical_provenance_live_reingestion_separation.py",
+      "missing": [
+        "data/reconstruction/nextcloud-historical-v1/sources/_phase79b_results.json"
+      ],
+      "reason": "pinned historical reconstruction sources are quarantined with the operator evidence; the two-timeline separation test needs the archived historical bytes it compares with the live program record"
+    },
+    {
+      "module": "tests/test_pending_operator_declaration.py",
+      "missing": [
+        "data/campaign/operations/authorized_duplicate_parameter_result.json"
+      ],
+      "reason": "the pending-declaration test reads the closed historical campaign result and its expired authorization; those artifacts are quarantined, and a synthetic record would fabricate the historical timeline it audits"
+    },
+    {
+      "module": "tests/test_functional_page_experiment_replay.py",
+      "missing": [
+        "data/missions/phase64_execution_records/85f42785424e6b42e31194108e8c9fe17849444e9f077edb5e2678383e0a6702.json"
+      ],
+      "reason": "the functional-page experiment replays a retained Phase 64 execution record; the record is quarantined operator evidence, not a fixture that may be synthesized"
+    },
+    {
+      "module": "tests/test_duplicate_parameter_authorization_preparation.py",
+      "missing": [
+        "data/campaign/operations/authorized_duplicate_parameter_result.json"
+      ],
+      "reason": "the preparation test reads the closed duplicate-parameter campaign operations; those historical artifacts are quarantined"
+    },
+    {
+      "module": "tests/test_duplicate_parameter_differential.py",
+      "missing": [
+        "data/campaign_page004/observed_links/8ec5f08748ddc942acb661f2cf5ffb27ab6cd3dbf646f8cf37d296d888a56d88.json"
+      ],
+      "reason": "the differential test replays retained page-004 observed links; that evidence is quarantined"
+    },
+    {
+      "module": "tests/test_semantic_capability_closure.py",
+      "missing": [
+        "data/spec4/evidence_repository"
+      ],
+      "reason": "the semantic closure test replays the retained spec4 surface snapshots; those snapshots are quarantined operator evidence"
+    },
+    {
+      "module": "tests/test_real_research_readiness_assessment.py",
+      "missing": [
+        "data/campaign_bykea/v2_nominatim/nominatim_ssrf_probe.json"
+      ],
+      "reason": "the Bykea readiness assessment reads the operator's retained probe JSON and the Bykea program record; both are quarantined, and a synthetic probe would fabricate the evidence it assesses"
+    },
+    {
+      "module": "tests/test_needs_more_evidence_loop.py",
+      "missing": [
+        "data/spec4/bindings/surf-a860588e5301e806.json"
+      ],
+      "reason": "the loop replays the retained spec4 semantic surface; that snapshot is quarantined operator evidence and is not synthesized"
+    }
+  ]
+}

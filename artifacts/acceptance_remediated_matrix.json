@@ -1,0 +1,381 @@
+{
+  "acceptance_rule": "a criterion is accepted only when its declared evidence ran and passed; BLOCKED, MANUAL, NOT_IMPLEMENTED and DECLARED are not accepted",
+  "campaign_deliverable": "One bounded, operator-approved authenticated campaign prepared through Campaign Studio (PROGRAM_PLAN.md section 6). Not prepared at this tree state: it requires a program-declared in-scope asset, two distinct isolated principals, an exact operation fingerprint, a budget, rate limits, stop conditions, and a pending fingerprint-bound approval. No live target may be contacted during preparation.",
+  "counts": {
+    "MANUAL": 1,
+    "PASS": 40
+  },
+  "criteria": [
+    {
+      "detail": "passed=8428 skipped=286 failed=0 errors=0",
+      "evidence": "<local-evidence>/archive_full_final2.log",
+      "id": "A1",
+      "method": "full_suite_log",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "No new test failures versus baseline"
+    },
+    {
+      "detail": "PHASE31_FROZEN_CHECK PASSED: 6 artifacts match SHA-256 manifest",
+      "evidence": "tools/check_phase31_frozen_fingerprints.py",
+      "id": "A2",
+      "method": "command",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Frozen Phase 31 artifacts unmodified"
+    },
+    {
+      "detail": "================================================================================",
+      "evidence": "tools/memory_integrity_validator.py",
+      "id": "A3",
+      "method": "command",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Memory integrity intact"
+    },
+    {
+      "detail": "3 passed in 6.49s",
+      "evidence": "tests/test_program_acceptance.py::test_a4_the_gui_wiring_reaches_the_driver_with_full_coverage_evidence, tests/test_program_acceptance.py::test_a4_url_assets_scope_reaches_the_driver, tests/test_program_acceptance.py::test_a4_studio_execution_with_an_incomplete_scope_is_a_structured_refusal",
+      "id": "A4",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Canonical chain reachable from Studio, offline"
+    },
+    {
+      "detail": "2 passed in 14.73s",
+      "evidence": "tests/test_operation_identity.py::test_a_crash_between_scheduling_and_outcome_duplicates_nothing, tests/test_operation_identity.py::test_budgets_are_correct_across_a_restart",
+      "id": "A5",
+      "method": "pytest",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Restart safety (consumed operation not re-executed)"
+    },
+    {
+      "detail": "2 passed in 5.40s",
+      "evidence": "tests/test_operation_identity.py::test_equivalent_inputs_are_scheduled_once, tests/test_supervisor_launch_integration.py::test_two_workers_never_run_one_campaign",
+      "id": "A6",
+      "method": "pytest",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Duplicate prevention (one execution attempt)"
+    },
+    {
+      "detail": "5 passed in 2.45s",
+      "evidence": "tests/test_no_private_broker.py",
+      "id": "A7",
+      "method": "pytest",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "No private broker required"
+    },
+    {
+      "detail": "1071 files scanned; 0 raw credential findings; 109 synthetic/refusal/redacted non-findings",
+      "evidence": ".",
+      "id": "A8",
+      "method": "secret_scan",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "No raw secrets in new/modified artifacts"
+    },
+    {
+      "detail": "every changed path is attributable",
+      "evidence": "base=master head=HEAD",
+      "id": "A9",
+      "method": "vcs",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Ownership respected"
+    },
+    {
+      "detail": "STATUS.md and BLOCKERS.md are read by a human; the gate cannot decide whether a sentence is honest",
+      "evidence": "",
+      "id": "A10",
+      "method": "manual",
+      "owner": "W6",
+      "status": "MANUAL",
+      "title": "Honest bookkeeping"
+    },
+    {
+      "detail": "1 passed in 5.16s",
+      "evidence": "tests/test_supervisor_launch_integration.py::test_launch_request_is_durable_and_claimed_once",
+      "id": "B1",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Launch request durable and claimed once"
+    },
+    {
+      "detail": "1 passed in 5.16s",
+      "evidence": "tests/test_supervisor_launch_integration.py::test_supervisor_drives_the_existing_planner_and_scheduler",
+      "id": "B2",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Supervisor drives planner and scheduler"
+    },
+    {
+      "detail": "2 passed in 2.16s",
+      "evidence": "tests/test_campaign_lifecycle.py::TestLifecycleOfflinePath::test_execution_without_an_envelope_never_reaches_the_runner, tests/test_phase31_local_end_to_end.py::TestLocalEndToEndCycle::test_a_request_without_an_envelope_never_reaches_the_runner",
+      "id": "B3",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Scheduler never mints authority"
+    },
+    {
+      "detail": "5 passed in 16.11s",
+      "evidence": "tests/test_guardian_reaches_every_execution_path.py, tests/test_phase31_local_end_to_end.py::TestLocalEndToEndCycle::test_a_stopped_mission_never_reaches_the_fixture",
+      "id": "B4",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Guardian precedes execution and budget debit"
+    },
+    {
+      "detail": "159 passed in 100.02s (0:01:40)",
+      "evidence": "tests/test_campaign_manager.py",
+      "id": "B5",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Sixteen gates still evaluate"
+    },
+    {
+      "detail": "23 passed in 4.59s",
+      "evidence": "tests/test_live_evidence_retention.py, tests/test_phase31_local_end_to_end.py::TestLocalEndToEndCycle::test_the_canonical_chain_completes_a_full_cycle",
+      "id": "B6",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Observation retention redacted and durable"
+    },
+    {
+      "detail": "3 passed in 32.16s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_stages_blockers_and_journal_are_visible_through_the_api, tests/test_autonomous_launch_gui.py::test_pause_resume_stop_controls, tests/test_autonomous_launch_gui.py::test_an_operator_pause_survives_a_missing_program_record",
+      "id": "B7",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Lifecycle states truthful from Studio"
+    },
+    {
+      "detail": "1 passed in 0.85s",
+      "evidence": "tests/test_semantic_contracts.py::TestPrincipalContract::test_public_projection_hides_session_and_authority",
+      "id": "C1",
+      "method": "pytest",
+      "owner": "W2",
+      "status": "PASS",
+      "title": "Principal/session handle is opaque"
+    },
+    {
+      "detail": "1 passed in 0.83s",
+      "evidence": "tests/test_semantic_contracts.py::TestPrincipalContract::test_pair_requires_distinct_isolated_authorities",
+      "id": "C2",
+      "method": "pytest",
+      "owner": "W2",
+      "status": "PASS",
+      "title": "Principals distinct and isolated"
+    },
+    {
+      "detail": "2 passed in 8.41s",
+      "evidence": "tests/test_operation_identity.py::test_a_stale_approval_cannot_authorize_a_changed_operation, tests/test_operation_identity.py::test_the_approval_binds_the_exact_operation",
+      "id": "C3",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Operation fingerprint is exact"
+    },
+    {
+      "detail": "1 passed in 1.80s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_asset_level_restrictions_block_before_selection",
+      "id": "C4",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Scope is program-declared"
+    },
+    {
+      "detail": "1 passed in 7.11s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_refusals_block_execution_expiry_budget_pause_and_scope",
+      "id": "C5",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Network policy, rate, budget, stop conditions"
+    },
+    {
+      "detail": "1 passed in 20.68s",
+      "evidence": "tests/test_autonomous_launch_gui.py::test_approval_requires_the_exact_fingerprint",
+      "id": "C6",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Approvals durable and fingerprint-bound"
+    },
+    {
+      "detail": "2 passed in 7.01s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_a_restart_reloads_the_prepared_campaign_and_journal, tests/test_supervisor_launch_integration.py::test_interrupted_campaign_resumes_from_its_checkpoint",
+      "id": "C7",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Checkpoints and evidence references durable"
+    },
+    {
+      "detail": "38 passed in 1.23s",
+      "evidence": "tests/test_test_state_readiness.py, tests/test_test_state_readiness_contract.py",
+      "id": "C8",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Test-state readiness gate blocks execution"
+    },
+    {
+      "detail": "8 passed in 6.20s",
+      "evidence": "tests/test_guardian_participation_in_execution.py, tests/test_guardian_reaches_every_execution_path.py",
+      "id": "D1",
+      "method": "pytest",
+      "owner": "W5",
+      "status": "PASS",
+      "title": "Guardian integrity unchanged"
+    },
+    {
+      "detail": "six frozen artifacts identical and every gate symbol present; this is a STRUCTURAL check -- the engine was untracked at the base, so no older engine exists to diff against and no semantic comparison is claimed",
+      "evidence": "base=master head=HEAD",
+      "id": "D2",
+      "method": "vcs",
+      "owner": "W5",
+      "status": "PASS",
+      "title": "No gate reordered or weakened"
+    },
+    {
+      "detail": "PHASE31_FROZEN_CHECK PASSED: 6 artifacts match SHA-256 manifest",
+      "evidence": "tools/check_phase31_frozen_fingerprints.py",
+      "id": "D3",
+      "method": "command",
+      "owner": "W5",
+      "status": "PASS",
+      "title": "Frozen artifacts byte-identical"
+    },
+    {
+      "detail": "17 passed in 45.50s",
+      "evidence": "tests/test_supervisor_bounded_recovery.py, tests/test_supervisor_launch_integration.py",
+      "id": "D4",
+      "method": "pytest",
+      "owner": "W5",
+      "status": "PASS",
+      "title": "Recovery paths still pass"
+    },
+    {
+      "detail": "dependencies: {'A1': 'PASS', 'A2': 'PASS', 'A3': 'PASS', 'A4': 'PASS', 'A5': 'PASS', 'A6': 'PASS', 'A7': 'PASS'}",
+      "evidence": "",
+      "id": "E1",
+      "method": "aggregate",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Independent re-run of A1-A7"
+    },
+    {
+      "detail": "baseline 8180 passed / 6 skipped / 0 failed; delta: passed +248, skipped +280",
+      "evidence": "<local-evidence>/archive_full_final2.log",
+      "id": "E2",
+      "method": "full_suite_log",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Baseline deltas itemized"
+    },
+    {
+      "detail": "ok",
+      "evidence": "docs\\reports\\W6_FINAL_ACCEPTANCE_2026-11-29.md",
+      "id": "E3",
+      "method": "structure",
+      "owner": "W6",
+      "status": "PASS",
+      "title": "Report cites file:line for every chain hop"
+    },
+    {
+      "detail": "1 passed in 3.00s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_preparation_drives_the_real_pipeline_and_persists",
+      "id": "F1",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Prepared via Campaign Studio"
+    },
+    {
+      "detail": "1 passed in 1.47s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_asset_level_restrictions_block_before_selection",
+      "id": "F2",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Program and assets are in scope"
+    },
+    {
+      "detail": "1 passed in 0.84s",
+      "evidence": "tests/test_semantic_contracts.py::TestPrincipalContract::test_public_projection_hides_session_and_authority",
+      "id": "F3",
+      "method": "pytest",
+      "owner": "W2",
+      "status": "PASS",
+      "title": "Principals distinct and referenced, never inlined"
+    },
+    {
+      "detail": "1 passed in 1.23s",
+      "evidence": "tests/test_operation_identity.py::test_the_approval_binds_the_exact_operation",
+      "id": "F4",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Exactly one operation fingerprint per execution"
+    },
+    {
+      "detail": "1 passed in 6.88s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_refusals_block_execution_expiry_budget_pause_and_scope",
+      "id": "F5",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Explicit budget, rate limit, stop conditions"
+    },
+    {
+      "detail": "1 passed in 2.39s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_a_gui_approval_cannot_bypass_the_authority_or_phase31",
+      "id": "F6",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Approval pending and fingerprint-bound"
+    },
+    {
+      "detail": "22 passed in 0.86s",
+      "evidence": "tests/test_test_state_readiness.py",
+      "id": "F7",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Test-state readiness evaluated and recorded"
+    },
+    {
+      "detail": "1 passed in 2.37s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_no_live_request_can_occur_before_the_final_approval",
+      "id": "F8",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "No request during preparation"
+    },
+    {
+      "detail": "1 passed in 2.46s",
+      "evidence": "tests/test_campaign_studio_workflow.py::test_a_restart_reloads_the_prepared_campaign_and_journal",
+      "id": "F9",
+      "method": "pytest",
+      "owner": "W1",
+      "status": "PASS",
+      "title": "Restart during preparation duplicates nothing"
+    }
+  ],
+  "generated_utc": "2026-12-01T18:04:25Z",
+  "schema_version": "bbh-w6-program-acceptance-v1"
+}

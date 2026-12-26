@@ -1,0 +1,240 @@
+{
+  "program_id": "1080",
+  "name": "airbnb",
+  "platform": "hackerone",
+  "status": "active",
+  "reward": {
+    "currency": "USD",
+    "min_reward": null,
+    "max_reward": null,
+    "has_bounty": false
+  },
+  "url": "https://hackerone.com/airbnb",
+  "last_reviewed": "2026-09-11T06:37:22.017750+00:00",
+  "notes": "",
+  "scope": {
+    "program_id": "1080",
+    "in_scope": [
+      {
+        "value": "www.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "next.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "api.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "support-api.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "assets.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "m.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "one.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "open.airbnb.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "callbacks.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.airbnb.com",
+        "asset_type": "url",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "Localized airbnb sites listed at the link below:",
+        "asset_type": "other",
+        "description": "**https://www.airbnb.com/sitemaps/localized**\nHigher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.airbnbcitizen.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "com.airbnb.app",
+        "asset_type": "other",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "com.airbnb.android",
+        "asset_type": "other",
+        "description": "Higher Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.atairbnb.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.withairbnb.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.byairbnb.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.muscache.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.airbnb-aws.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.luxuryretreats.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "com.luxuryretreats.ios",
+        "asset_type": "other",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.hoteltonight-test.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "www.hoteltonight.com",
+        "asset_type": "url",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.hoteltonight.com",
+        "asset_type": "domain",
+        "description": "Lower Impact Scope",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.airbnb.org",
+        "asset_type": "domain",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.musta.ch",
+        "asset_type": "domain",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "*.airbnbpayments.com",
+        "asset_type": "domain",
+        "description": "",
+        "authoritative_value": ""
+      }
+    ],
+    "out_of_scope": [
+      {
+        "value": "luckeyhomes.com",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "luckey.fr",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "luckey.app",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "luckey.in",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "demo.urbandoor.com",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "provider.demo.urbandoor.com",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "admin.demo.urbandoor.com",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      },
+      {
+        "value": "luckey.partners",
+        "asset_type": "url",
+        "description": "",
+        "authoritative_value": ""
+      }
+    ],
+    "allowed_types": [],
+    "restrictions": [],
+    "testing_limitations": [],
+    "notes": "",
+    "source": "HackerOne",
+    "last_validated": null,
+    "semantics_version": 1
+  },
+  "restrictions": []
+}

@@ -1,0 +1,47 @@
+{
+  "_fixture": "SYNTHETIC FIXTURE \u2014 documented endpoint templates only; not campaign evidence",
+  "documented_operations": {
+    "/v1/access-groups": [
+      "get"
+    ],
+    "/v1/projects/{project_id}/members": [
+      "get"
+    ],
+    "/v1/projects/{project_id}/members/summary": [
+      "get"
+    ],
+    "/v1/projects/{project_id}/protection-bypass": [
+      "get"
+    ],
+    "/v10/projects/{project_id}/env": [
+      "get"
+    ],
+    "/v11/deployments/{deployment_id}/builds": [
+      "get"
+    ],
+    "/v13/deployments/{deployment_id}": [
+      "get"
+    ],
+    "/v2/projects/{project_id}/checks": [
+      "get"
+    ],
+    "/v2/projects/{project_id}/deploy-hooks": [
+      "get"
+    ],
+    "/v2/teams/{team_id}/members": [
+      "get"
+    ],
+    "/v3/env/pull/{project_or_deployment_id}": [
+      "get"
+    ],
+    "/v6/deployments": [
+      "get"
+    ],
+    "/v9/projects": [
+      "get"
+    ],
+    "/v9/projects/{project_id}": [
+      "get"
+    ]
+  }
+}
